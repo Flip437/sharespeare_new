@@ -47,6 +47,9 @@ fr:
           attributes:
             isbn:
               invalid_isbn: doit contenir 10 ou 13 caractères (chiffres, ou X à la fin)
+            status:
+              lent_by_borrow: ne peut pas être modifié tant que le livre est prêté
+              lent_without_borrow: « prêté » est réservé aux livres dont un emprunt a été accepté
           lent_cannot_be_destroyed: Ce livre est actuellement prêté, il ne peut pas être supprimé
         borrow:
           attributes:

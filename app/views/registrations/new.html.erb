@@ -2,15 +2,7 @@
   <h1 class="font-bold text-4xl"><%= t(".title") %></h1>
 
   <%= form_with model: @user, url: registration_path, class: "contents" do |form| %>
-    <% if @user.errors.any? %>
-      <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-lg mt-3">
-        <ul>
-          <% @user.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+    <%= render "shared/errors", record: @user %>
 
     <% field_class = "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
     <div class="grid sm:grid-cols-2 gap-x-4">

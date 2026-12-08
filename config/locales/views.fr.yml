@@ -1,4 +1,23 @@
 fr:
+  date:
+    formats:
+      long: "%-d %B %Y"
+  shared:
+    errors:
+      title:
+        one: "Une erreur empêche l'enregistrement :"
+        other: "%{count} erreurs empêchent l'enregistrement :"
+  layouts:
+    navigation:
+      browse: Parcourir
+      my_books: Mes livres
+      borrows: Emprunts
+      pending_requests:
+        one: Une demande en attente
+        other: "%{count} demandes en attente"
+      sign_out: Se déconnecter
+      sign_in: Se connecter
+      sign_up: Créer un compte
   registrations:
     new:
       title: Créer un compte
@@ -7,8 +26,85 @@ fr:
     create:
       success: Bienvenue sur Sharespeare !
       rate_limited: Trop de tentatives, réessayez dans quelques minutes.
-  home:
+  books:
     index:
-      hello: Bonjour %{name} !
-      coming_soon: Votre bibliothèque arrive bientôt.
-      sign_out: Se déconnecter
+      title: Parcourir les livres
+      search: Rechercher
+      search_placeholder: Titre ou auteur
+      all_categories: Toutes les catégories
+      available_only: Disponibles uniquement
+      reset: Réinitialiser
+      submit: Filtrer
+      empty: Aucun livre ne correspond à votre recherche.
+    show:
+      back: ← Retour aux livres
+      owned_by: Proposé par %{name}
+      yours: C'est un de vos livres.
+      edit: Modifier
+      already_requested: Vous avez déjà une demande en cours pour ce livre.
+      dates: Du %{from} au %{to}
+      see_requests: Voir mes demandes
+      request_title: Demander à l'emprunter
+      not_available: Ce livre n'est pas disponible pour le moment.
+  borrows:
+    form:
+      submit: Envoyer ma demande
+      message_placeholder: Un petit mot pour %{name}…
+    create:
+      success: Votre demande pour « %{title} » a été envoyée.
+    transitions:
+      accept: Vous avez accepté de prêter « %{title} ».
+      decline: Vous avez refusé la demande pour « %{title} ».
+      finish: « %{title} » est de retour, il est à nouveau disponible.
+      cancel: La demande pour « %{title} » a été annulée.
+    index:
+      title: Emprunts
+      tabs:
+        sent: Mes demandes
+        received: Demandes reçues
+      empty:
+        sent: Vous n'avez encore demandé aucun livre.
+        received: Personne n'a encore demandé vos livres.
+      requested_by: Demandé par %{name}
+      owned_by: Livre de %{name}
+      dates: du %{from} au %{to}
+      actions:
+        accept: Accepter
+        decline: Refuser
+        finish: Livre rendu
+        cancel: Annuler ma demande
+        cancel_lending: Le prêt n'a pas eu lieu
+      confirm_cancel: Annuler cette demande ?
+      confirm_cancel_lending: Annuler ce prêt ? Le livre redeviendra disponible.
+  my:
+    book_copies:
+      index:
+        title: Mes livres
+        new: Ajouter un livre
+        empty: Vous n'avez encore ajouté aucun livre. Commencez par en ajouter un !
+        edit: Modifier
+        destroy: Supprimer
+        confirm_destroy: Supprimer « %{title} » ?
+        lent_to: Prêté à %{name} jusqu'au %{date}
+        pending_requests:
+          one: Une demande en attente
+          other: "%{count} demandes en attente"
+      new:
+        title: Ajouter un livre
+      edit:
+        title: Modifier « %{title} »
+      form:
+        no_category: Aucune
+        lent_hint: Le statut changera quand le livre sera rendu.
+        cancel: Annuler
+      create:
+        success: « %{title} » a été ajouté à votre bibliothèque.
+      update:
+        success: « %{title} » a été mis à jour.
+      destroy:
+        success: « %{title} » a été supprimé.
+  helpers:
+    submit:
+      book_copy:
+        create: Ajouter le livre
+        update: Enregistrer

@@ -21,7 +21,7 @@ RSpec.describe "Inscription et connexion", type: :request do
     expect { post registration_path, params: }.to change(User, :count).by(1)
     expect(response).to redirect_to(root_path)
     follow_redirect!
-    expect(response.body).to include("Bonjour Camille")
+    expect(response.body).to include("Bienvenue sur Sharespeare")
   end
 
   it "réaffiche le formulaire avec les erreurs" do

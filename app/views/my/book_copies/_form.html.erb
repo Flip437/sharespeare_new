@@ -1,0 +1,46 @@
+<%= form_with model: [:my, book_copy], class: "space-y-5 rounded-lg border border-gray-200 bg-white p-6" do |form| %>
+  <%= render "shared/errors", record: book_copy %>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <%= form.label :title, class: "font-medium" %>
+      <%= form.text_field :title, required: true, autofocus: true, class: field_classes %>
+    </div>
+    <div>
+      <%= form.label :author, class: "font-medium" %>
+      <%= form.text_field :author, required: true, class: field_classes %>
+    </div>
+    <div>
+      <%= form.label :category, class: "font-medium" %>
+      <%= form.select :category, BookCopy::CATEGORIES, { include_blank: t(".no_category") }, class: field_classes %>
+    </div>
+    <div>
+      <%= form.label :isbn, class: "font-medium" %>
+      <%= form.text_field :isbn, inputmode: "numeric", class: field_classes %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :description, class: "font-medium" %>
+    <%= form.text_area :description, rows: 4, maxlength: 1000, class: field_classes %>
+  </div>
+
+  <div>
+    <%= form.label :cover_url, class: "font-medium" %>
+    <%= form.url_field :cover_url, placeholder: "https://…", class: field_classes %>
+  </div>
+
+  <div>
+    <%= form.label :status, class: "font-medium" %>
+    <% if book_copy.lent? %>
+      <p class="mt-1 text-sm text-gray-600"><%= status_badge(book_copy) %> <%= t(".lent_hint") %></p>
+    <% else %>
+      <%= form.select :status, BookCopy::OWNER_STATUSES.map { [BookCopy.human_attribute_name("status.#{it}"), it] }, {}, class: field_classes %>
+    <% end %>
+  </div>
+
+  <div class="flex gap-3">
+    <%= form.submit class: primary_button_classes %>
+    <%= link_to t(".cancel"), my_book_copies_path, class: secondary_button_classes %>
+  </div>
+<% end %>

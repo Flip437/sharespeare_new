@@ -61,3 +61,20 @@ RSpec.describe BookCopy do
     end
   end
 end
+
+RSpec.describe BookCopy, "statut et emprunts" do
+  it "refuse de passer un livre en « prêté » sans emprunt accepté" do
+    book = create(:book_copy)
+    expect(book.update(status: :lent)).to be false
+  end
+
+  it "refuse de changer le statut d'un livre prêté" do
+    book = create(:book_copy)
+    create(:borrow, book_copy: book).accept!
+    expect(book.reload.update(status: :available)).to be false
+  end
+
+  it "refuse une catégorie inconnue" do
+    expect(build(:book_copy, category: "Inconnue")).not_to be_valid
+  end
+end

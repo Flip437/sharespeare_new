@@ -10,14 +10,41 @@ class BookCopy < ApplicationRecord
     lost: "lost"
   }, validate: true
 
+  CATEGORIES = [
+    "Roman", "Policier & thriller", "Science-fiction & fantasy", "BD & manga",
+    "Jeunesse", "Essai", "Biographie", "Histoire", "Sciences", "Poésie & théâtre",
+    "Développement personnel", "Cuisine", "Voyage", "Art", "Autre"
+  ].freeze
+
+  # Statuts que le propriétaire peut choisir lui-même ; « prêté » ne vient que des emprunts.
+  OWNER_STATUSES = %w[available available_soon lost].freeze
+
+  scope :listed, -> { where.not(status: :lost) }
+
   validates :title, presence: true, length: { maximum: 255 }
   validates :author, presence: true, length: { maximum: 255 }
   validates :description, length: { maximum: 1000 }
   validates :isbn, format: { with: /\A(\d{9}[\dX]|\d{13})\z/, message: :invalid_isbn }, allow_blank: true
 
+  validates :category, inclusion: { in: CATEGORIES }, allow_blank: true
+  validate :status_consistent_with_borrows, if: :will_save_change_to_status?
+
   normalizes :isbn, with: ->(isbn) { isbn.gsub(/[\s.-]/, "").upcase }
 
   before_destroy :ensure_not_lent
+
+  # Recherche du catalogue. Tous les filtres sont optionnels.
+  def self.search(q: nil, category: nil, zip_code: nil, available: nil)
+    scope = listed
+    if q.present?
+      pattern = "%#{sanitize_sql_like(q.strip)}%"
+      scope = scope.where("book_copies.title ILIKE :p OR book_copies.author ILIKE :p", p: pattern)
+    end
+    scope = scope.where(category:) if category.present?
+    scope = scope.joins(:owner).where(users: { zip_code: zip_code.gsub(/\s/, "") }) if zip_code.present?
+    scope = scope.available if available.present? && available != "0"
+    scope
+  end
 
   def current_borrow
     borrows.accepted.first
@@ -39,6 +66,14 @@ class BookCopy < ApplicationRecord
   end
 
   private
+
+  def status_consistent_with_borrows
+    return if new_record? && available?
+
+    accepted = persisted? && borrows.accepted.exists?
+    errors.add(:status, :lent_by_borrow) if accepted && !lent?
+    errors.add(:status, :lent_without_borrow) if lent? && !accepted
+  end
 
   def ensure_not_lent
     return unless lent? || borrows.accepted.exists?

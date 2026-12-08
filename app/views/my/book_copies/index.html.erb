@@ -1,0 +1,40 @@
+<% content_for :title, t(".title") %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
+  <%= link_to t(".new"), new_my_book_copy_path, class: primary_button_classes %>
+</div>
+
+<% if @book_copies.empty? %>
+  <div class="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-gray-600">
+    <p><%= t(".empty") %></p>
+  </div>
+<% else %>
+  <ul class="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white" id="my_book_copies">
+    <% @book_copies.each do |book_copy| %>
+      <li class="flex flex-wrap items-center gap-4 p-4" id="<%= dom_id(book_copy) %>">
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold"><%= book_copy.title %></p>
+          <p class="text-sm text-gray-600"><%= book_copy.author %><%= " · #{book_copy.category}" if book_copy.category.present? %></p>
+          <% if (borrow = book_copy.borrows.find(&:accepted?)) %>
+            <p class="mt-1 text-sm text-amber-800">
+              <%= t(".lent_to", name: borrow.borrower.full_name, date: l(borrow.end_date, format: :long)) %>
+            </p>
+          <% elsif (pending = book_copy.borrows.count(&:pending?)).positive? %>
+            <p class="mt-1 text-sm">
+              <%= link_to t(".pending_requests", count: pending), borrows_path(tab: :received), class: "text-blue-700 underline" %>
+            </p>
+          <% end %>
+        </div>
+        <%= status_badge(book_copy) %>
+        <div class="flex gap-2">
+          <%= link_to t(".edit"), edit_my_book_copy_path(book_copy), class: secondary_button_classes %>
+          <% unless book_copy.lent? %>
+            <%= button_to t(".destroy"), my_book_copy_path(book_copy), method: :delete, class: danger_button_classes,
+                          form: { data: { turbo_confirm: t(".confirm_destroy", title: book_copy.title) } } %>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
