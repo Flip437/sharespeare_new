@@ -1,0 +1,63 @@
+fr:
+  activerecord:
+    models:
+      user: Utilisateur
+      book_copy: Livre
+      borrow: Emprunt
+    attributes:
+      user:
+        email_address: Adresse e-mail
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        first_name: Prénom
+        last_name: Nom
+        city: Ville
+        zip_code: Code postal
+        description: Présentation
+      book_copy:
+        title: Titre
+        author: Auteur
+        description: Description
+        isbn: ISBN
+        category: Catégorie
+        cover_url: Couverture
+        status: Statut
+        owner: Propriétaire
+      book_copy/status:
+        available: Disponible
+        lent: Prêté
+        available_soon: Bientôt disponible
+        lost: Perdu
+      borrow:
+        book_copy: Livre
+        borrower: Emprunteur
+        start_date: Date de début
+        end_date: Date de fin
+        message: Message
+        status: Statut
+      borrow/status:
+        pending: En attente
+        accepted: Accepté
+        declined: Refusé
+        cancelled: Annulé
+        finished: Terminé
+    errors:
+      models:
+        book_copy:
+          attributes:
+            isbn:
+              invalid_isbn: doit contenir 10 ou 13 caractères (chiffres, ou X à la fin)
+          lent_cannot_be_destroyed: Ce livre est actuellement prêté, il ne peut pas être supprimé
+        borrow:
+          attributes:
+            end_date:
+              before_start_date: doit être postérieure à la date de début
+            start_date:
+              in_the_past: ne peut pas être dans le passé
+            borrower:
+              is_owner: ne peut pas emprunter son propre livre
+            book_copy:
+              not_available: n'est pas disponible
+              already_requested: a déjà une demande d'emprunt en cours de votre part
+            status:
+              invalid_transition: ne peut pas passer de « %{from} » à « %{to} »

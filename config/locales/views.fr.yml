@@ -1,0 +1,14 @@
+fr:
+  registrations:
+    new:
+      title: Créer un compte
+      submit: Créer mon compte
+      sign_in: J'ai déjà un compte
+    create:
+      success: Bienvenue sur Sharespeare !
+      rate_limited: Trop de tentatives, réessayez dans quelques minutes.
+  home:
+    index:
+      hello: Bonjour %{name} !
+      coming_soon: Votre bibliothèque arrive bientôt.
+      sign_out: Se déconnecter
