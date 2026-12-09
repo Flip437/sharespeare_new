@@ -8,6 +8,8 @@ fr:
         one: "Une erreur empêche l'enregistrement :"
         other: "%{count} erreurs empêchent l'enregistrement :"
   layouts:
+    footer:
+      tagline: les livres se prêtent entre voisins.
     navigation:
       browse: Parcourir
       my_books: Mes livres
@@ -18,9 +20,45 @@ fr:
       sign_out: Se déconnecter
       sign_in: Se connecter
       sign_up: Créer un compte
+  sessions:
+    rate_limited: Trop de tentatives, réessayez dans quelques minutes.
+    new:
+      title: Connexion
+      subtitle: Retrouvez votre bibliothèque et celles de vos voisins.
+      submit: Se connecter
+      forgot_password: Mot de passe oublié ?
+      sign_up: Créer un compte
+    create:
+      invalid: Adresse e-mail ou mot de passe incorrect.
+  passwords:
+    rate_limited: Trop de tentatives, réessayez dans quelques minutes.
+    invalid_token: Ce lien de réinitialisation n'est plus valide, demandez-en un nouveau.
+    new:
+      title: Mot de passe oublié
+      subtitle: Indiquez votre adresse e-mail, nous vous enverrons un lien pour en choisir un nouveau.
+      submit: Recevoir le lien
+      back: ← Retour à la connexion
+    create:
+      sent: Si un compte existe pour cette adresse, un e-mail vient de vous être envoyé.
+    edit:
+      title: Nouveau mot de passe
+      password: Nouveau mot de passe
+      submit: Enregistrer
+    update:
+      success: Votre mot de passe a été modifié, vous pouvez vous connecter.
+      mismatch: Les deux mots de passe ne correspondent pas.
+  passwords_mailer:
+    reset:
+      subject: Réinitialisation de votre mot de passe Sharespeare
+      greeting: Bonjour %{name},
+      intro: "Pour choisir un nouveau mot de passe, suivez ce lien :"
+      link: réinitialiser mon mot de passe
+      expiry: Ce lien expire dans %{duration}.
+      ignore: Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.
   registrations:
     new:
       title: Créer un compte
+      subtitle: Partagez vos livres et empruntez ceux de vos voisins.
       submit: Créer mon compte
       sign_in: J'ai déjà un compte
     create:
@@ -29,6 +67,7 @@ fr:
   books:
     index:
       title: Parcourir les livres
+      subtitle: Les bibliothèques de vos voisins, à portée de main.
       search: Rechercher
       search_placeholder: Titre ou auteur
       all_categories: Toutes les catégories
@@ -59,6 +98,7 @@ fr:
       cancel: La demande pour « %{title} » a été annulée.
     index:
       title: Emprunts
+      subtitle: Suivez vos demandes et celles que vous recevez.
       tabs:
         sent: Mes demandes
         received: Demandes reçues
@@ -80,7 +120,8 @@ fr:
     book_copies:
       index:
         title: Mes livres
-        new: Ajouter un livre
+        subtitle: Les livres que vous proposez au prêt.
+        new: + Ajouter un livre
         empty: Vous n'avez encore ajouté aucun livre. Commencez par en ajouter un !
         edit: Modifier
         destroy: Supprimer
@@ -91,6 +132,7 @@ fr:
           other: "%{count} demandes en attente"
       new:
         title: Ajouter un livre
+        subtitle: Il apparaîtra dans le catalogue de vos voisins.
       edit:
         title: Modifier « %{title} »
       form:

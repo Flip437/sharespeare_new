@@ -1,44 +1,41 @@
 <% content_for :title, t(".title") %>
+<% page_header t(".title"), t(".subtitle") %>
 
-<h1 class="mb-6 text-3xl font-bold"><%= t(".title") %></h1>
-
-<%= form_with url: books_path, method: :get, class: "mb-8 grid gap-4 rounded-lg border border-gray-200 bg-white p-4 sm:grid-cols-4 sm:items-end", data: { turbo_frame: "_top" } do |form| %>
+<%= form_with url: books_path, method: :get, class: "card card-body mb-10 grid gap-4 sm:grid-cols-4 sm:items-end" do |form| %>
   <div class="sm:col-span-2">
-    <%= form.label :q, t(".search"), class: "font-medium" %>
-    <%= form.search_field :q, value: @filters[:q], placeholder: t(".search_placeholder"), class: field_classes %>
+    <%= form.label :q, t(".search"), class: "form-label" %>
+    <%= form.search_field :q, value: @filters[:q], placeholder: t(".search_placeholder"), class: "form-control" %>
   </div>
   <div>
-    <%= form.label :category, BookCopy.human_attribute_name(:category), class: "font-medium" %>
-    <%= form.select :category, BookCopy::CATEGORIES, { selected: @filters[:category], include_blank: t(".all_categories") }, class: field_classes %>
+    <%= form.label :category, BookCopy.human_attribute_name(:category), class: "form-label" %>
+    <%= form.select :category, BookCopy::CATEGORIES, { selected: @filters[:category], include_blank: t(".all_categories") }, class: "form-control" %>
   </div>
   <div>
-    <%= form.label :zip_code, User.human_attribute_name(:zip_code), class: "font-medium" %>
-    <%= form.text_field :zip_code, value: @filters[:zip_code], inputmode: "numeric", placeholder: Current.user.zip_code, class: field_classes %>
+    <%= form.label :zip_code, User.human_attribute_name(:zip_code), class: "form-label" %>
+    <%= form.text_field :zip_code, value: @filters[:zip_code], inputmode: "numeric", placeholder: Current.user.zip_code, class: "form-control" %>
   </div>
   <div class="flex items-center gap-2 sm:col-span-2">
-    <%= form.check_box :available, { checked: @filters[:available] == "1" }, "1", nil %>
-    <%= form.label :available, t(".available_only") %>
+    <%= form.check_box :available, { checked: @filters[:available] == "1", class: "form-check" }, "1", nil %>
+    <%= form.label :available, t(".available_only"), class: "text-sm" %>
   </div>
   <div class="flex gap-3 sm:col-span-2 sm:justify-end">
-    <%= link_to t(".reset"), books_path, class: secondary_button_classes %>
-    <%= form.submit t(".submit"), name: nil, class: primary_button_classes %>
+    <%= link_to t(".reset"), books_path, class: "btn btn-neutral" %>
+    <%= form.submit t(".submit"), name: nil, class: "btn btn-primary" %>
   </div>
 <% end %>
 
 <% if @book_copies.empty? %>
-  <div class="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-gray-600">
-    <%= t(".empty") %>
-  </div>
+  <div class="empty-state"><%= t(".empty") %></div>
 <% else %>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="book_copies">
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="book_copies">
     <% @book_copies.each do |book_copy| %>
       <li id="<%= dom_id(book_copy) %>">
-        <%= link_to book_path(book_copy), class: "flex h-full gap-4 rounded-lg border border-gray-200 bg-white p-4 hover:border-blue-400 hover:shadow-sm" do %>
-          <%= render "books/cover", book_copy:, size: "h-24 w-16" %>
-          <div class="min-w-0 flex-1">
-            <p class="font-semibold leading-snug"><%= book_copy.title %></p>
-            <p class="text-sm text-gray-600"><%= book_copy.author %></p>
-            <p class="mt-1 text-xs text-gray-500"><%= [book_copy.owner.first_name, book_copy.owner.city].compact_blank.join(" · ") %></p>
+        <%= link_to book_path(book_copy), class: "card-link flex h-full gap-4 p-4" do %>
+          <%= render "books/cover", book_copy:, size: "h-28 w-20" %>
+          <div class="flex min-w-0 flex-1 flex-col">
+            <p class="font-bold leading-snug"><%= book_copy.title %></p>
+            <p class="text-sm text-muted"><%= book_copy.author %></p>
+            <p class="mt-auto pt-2 text-xs text-muted"><%= [book_copy.owner.first_name, book_copy.owner.city].compact_blank.join(" · ") %></p>
             <div class="mt-2"><%= status_badge(book_copy) %></div>
           </div>
         <% end %>

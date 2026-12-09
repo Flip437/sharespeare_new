@@ -1,27 +1,27 @@
-<div class="mx-auto md:w-2/3 w-full">
-  <h1 class="font-bold text-4xl"><%= t(".title") %></h1>
+<% content_for :title, t(".title") %>
+<% page_header t(".title"), t(".subtitle") %>
 
-  <%= form_with model: @user, url: registration_path, class: "contents" do |form| %>
+<div class="card card-body mx-auto max-w-2xl sm:p-8">
+  <%= form_with model: @user, url: registration_path, class: "space-y-5" do |form| %>
     <%= render "shared/errors", record: @user %>
 
-    <% field_class = "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
-    <div class="grid sm:grid-cols-2 gap-x-4">
-      <div class="my-3"><%= form.label :first_name %><%= form.text_field :first_name, required: true, autofocus: true, class: field_class %></div>
-      <div class="my-3"><%= form.label :last_name %><%= form.text_field :last_name, required: true, class: field_class %></div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div><%= form.label :first_name, class: "form-label" %><%= form.text_field :first_name, required: true, autofocus: true, autocomplete: "given-name", class: "form-control" %></div>
+      <div><%= form.label :last_name, class: "form-label" %><%= form.text_field :last_name, required: true, autocomplete: "family-name", class: "form-control" %></div>
     </div>
-    <div class="my-3"><%= form.label :email_address %><%= form.email_field :email_address, required: true, autocomplete: "username", class: field_class %></div>
-    <div class="grid sm:grid-cols-2 gap-x-4">
-      <div class="my-3"><%= form.label :password %><%= form.password_field :password, required: true, autocomplete: "new-password", maxlength: 72, class: field_class %></div>
-      <div class="my-3"><%= form.label :password_confirmation %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: 72, class: field_class %></div>
+    <div><%= form.label :email_address, class: "form-label" %><%= form.email_field :email_address, required: true, autocomplete: "username", class: "form-control" %></div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div><%= form.label :password, class: "form-label" %><%= form.password_field :password, required: true, autocomplete: "new-password", minlength: 8, maxlength: 72, class: "form-control" %></div>
+      <div><%= form.label :password_confirmation, class: "form-label" %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: 72, class: "form-control" %></div>
     </div>
-    <div class="grid sm:grid-cols-2 gap-x-4">
-      <div class="my-3"><%= form.label :city %><%= form.text_field :city, class: field_class %></div>
-      <div class="my-3"><%= form.label :zip_code %><%= form.text_field :zip_code, inputmode: "numeric", class: field_class %></div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div><%= form.label :city, class: "form-label" %><%= form.text_field :city, autocomplete: "address-level2", class: "form-control" %></div>
+      <div><%= form.label :zip_code, class: "form-label" %><%= form.text_field :zip_code, inputmode: "numeric", autocomplete: "postal-code", class: "form-control" %></div>
     </div>
 
-    <div class="mt-5 sm:flex sm:items-center sm:gap-4">
-      <%= form.submit t(".submit"), class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
-      <%= link_to t(".sign_in"), new_session_path, class: "text-sm text-gray-700 underline hover:no-underline" %>
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <%= link_to t(".sign_in"), new_session_path, class: "btn-link" %>
+      <%= form.submit t(".submit"), class: "btn btn-primary" %>
     </div>
   <% end %>
 </div>

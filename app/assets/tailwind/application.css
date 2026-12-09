@@ -1,1 +1,188 @@
 @import "tailwindcss";
+
+/*
+ * Thème Sharespeare
+ *
+ * Inspiré de l'esprit du Now UI Kit (orange chaleureux, Montserrat, boutons
+ * et champs arrondis, cartes à ombre douce, en-têtes en dégradé), réécrit
+ * entièrement en Tailwind : aucun fichier du kit n'est importé.
+ */
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Couleur principale : orange #f96332 */
+  --color-brand-50: #fff4ef;
+  --color-brand-100: #ffe6db;
+  --color-brand-200: #fecab4;
+  --color-brand-300: #fda783;
+  --color-brand-400: #fb8155;
+  --color-brand-500: #f96332;
+  --color-brand-600: #e64a18;
+  --color-brand-700: #bf3812;
+  --color-brand-800: #982f15;
+  --color-brand-900: #7a2914;
+
+  --color-ink: #2c2c2c;
+  --color-muted: #888888;
+  --color-line: #e3e3e3;
+  --color-canvas: #f6f6f6;
+
+  /* Couleurs de statut (assombries pour rester lisibles en texte) */
+  --color-success: #0f9a09;
+  --color-info: #0b84d6;
+  --color-warning: #c27c00;
+  --color-danger: #e01d1d;
+
+  --shadow-card: 0 1px 15px 1px rgb(39 39 39 / 0.08);
+  --shadow-raised: 0 10px 25px 0 rgb(0 0 0 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+
+  h1, h2, h3 {
+    @apply font-bold tracking-tight;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer components {
+  /* ---- Boutons ------------------------------------------------------- */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent
+           px-5 py-2.5 text-sm font-semibold transition
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 text-white shadow-sm hover:bg-brand-400 hover:shadow-raised;
+  }
+
+  .btn-neutral {
+    @apply border-line bg-white text-ink hover:border-brand-300 hover:text-brand-600;
+  }
+
+  .btn-danger {
+    @apply border-danger/40 bg-white text-danger hover:bg-danger hover:text-white;
+  }
+
+  .btn-white {
+    @apply bg-white text-brand-600 shadow-sm hover:bg-brand-50;
+  }
+
+  .btn-link {
+    @apply text-sm font-semibold text-brand-600 underline-offset-4 hover:underline;
+  }
+
+  /* ---- Cartes -------------------------------------------------------- */
+  .card {
+    @apply rounded-md bg-white shadow-card;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  .card-link {
+    @apply block rounded-md bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-raised;
+  }
+
+  .empty-state {
+    @apply rounded-md border-2 border-dashed border-line bg-white/60 p-10 text-center text-muted;
+  }
+
+  /* ---- Formulaires --------------------------------------------------- */
+  .form-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  .form-control {
+    @apply block w-full rounded-full border border-line bg-white px-4 py-2.5 text-sm text-ink
+           placeholder:text-muted/80 transition
+           focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15;
+  }
+
+  textarea.form-control {
+    @apply rounded-2xl;
+  }
+
+  select.form-control {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23888888'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E");
+    background-size: 1.1rem;
+    background-position: right 0.9rem center;
+  }
+
+  .form-check {
+    @apply size-4 rounded border-line accent-brand-500;
+  }
+
+  /* ---- Badges (bordure colorée, comme dans le kit) ------------------- */
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.68rem] font-bold uppercase tracking-wide;
+  }
+
+  .badge-success { @apply border-success/50 bg-success/5 text-success; }
+  .badge-warning { @apply border-warning/50 bg-warning/5 text-warning; }
+  .badge-info    { @apply border-info/50 bg-info/5 text-info; }
+  .badge-danger  { @apply border-danger/50 bg-danger/5 text-danger; }
+  .badge-default { @apply border-muted/50 bg-muted/5 text-muted; }
+  .badge-count   { @apply rounded-full bg-white px-2 py-0.5 text-xs font-bold text-brand-600; }
+
+  /* ---- Navigation ---------------------------------------------------- */
+  .navbar {
+    @apply bg-brand-500 text-white shadow-raised;
+  }
+
+  .navbar-link {
+    @apply inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider
+           text-white/85 hover:bg-white/15 hover:text-white;
+  }
+
+  .navbar-link[aria-current="page"] {
+    @apply bg-white/20 text-white;
+  }
+
+  /* ---- En-tête en dégradé ------------------------------------------ */
+  .page-header {
+    @apply relative overflow-hidden text-white;
+    background-image:
+      radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.18), transparent 45%),
+      linear-gradient(135deg, var(--color-brand-500) 0%, #e01703 100%);
+  }
+
+  /* ---- Onglets en pilules ------------------------------------------ */
+  .nav-pills {
+    @apply inline-flex gap-1 rounded-full bg-white p-1 shadow-card;
+  }
+
+  .nav-pill {
+    @apply rounded-full px-5 py-2 text-sm font-semibold text-muted hover:text-ink;
+  }
+
+  .nav-pill[aria-selected="true"] {
+    @apply bg-brand-500 text-white shadow-sm hover:text-white;
+  }
+
+  /* ---- Alertes ------------------------------------------------------- */
+  .alert {
+    @apply rounded-md px-5 py-3 text-sm font-semibold text-white shadow-card;
+  }
+
+  .alert-success { @apply bg-success; }
+  .alert-danger  { @apply bg-danger; }
+}

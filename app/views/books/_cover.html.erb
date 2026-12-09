@@ -1,7 +1,7 @@
 <% if book_copy.cover_url.present? %>
-  <%= image_tag book_copy.cover_url, alt: "", class: "#{size} flex-none rounded object-cover bg-gray-100", loading: "lazy" %>
+  <%= image_tag book_copy.cover_url, alt: "", class: "#{size} flex-none rounded-md bg-canvas object-cover shadow-card", loading: "lazy" %>
 <% else %>
-  <div class="<%= size %> flex flex-none items-center justify-center rounded bg-blue-50 text-2xl font-bold text-blue-300" aria-hidden="true">
+  <div class="<%= size %> flex flex-none items-center justify-center rounded-md bg-gradient-to-br from-brand-400 to-brand-700 text-2xl font-bold text-white shadow-card" aria-hidden="true">
     <%= book_copy.title.first.upcase %>
   </div>
 <% end %>

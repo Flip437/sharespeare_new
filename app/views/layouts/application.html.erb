@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "Sharespeare" %></title>
+    <title><%= content_for?(:title) ? safe_join([ yield(:title), "Sharespeare" ], " · ") : "Sharespeare" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Sharespeare">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f96332">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -15,16 +16,25 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-gray-50 text-gray-900">
+  <body class="flex min-h-screen flex-col">
     <%= render "layouts/navigation" %>
+    <%= yield :header %>
 
-    <main class="container mx-auto max-w-5xl px-5 py-8">
+    <main class="container mx-auto w-full max-w-5xl flex-1 px-5 pb-16 <%= content_for?(:header) ? '-mt-12 relative' : 'pt-10' %>">
       <%= render "layouts/flash" %>
       <%= yield %>
     </main>
+
+    <footer class="border-t border-line bg-white py-6 text-center text-xs text-muted">
+      Sharespeare · <%= t("layouts.footer.tagline") %>
+    </footer>
   </body>
 </html>

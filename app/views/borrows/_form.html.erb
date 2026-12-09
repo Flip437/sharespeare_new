@@ -2,17 +2,17 @@
   <%= render "shared/errors", record: borrow %>
   <div class="grid grid-cols-2 gap-3">
     <div>
-      <%= form.label :start_date, class: "text-sm font-medium" %>
-      <%= form.date_field :start_date, required: true, min: Date.current, class: field_classes %>
+      <%= form.label :start_date, class: "form-label" %>
+      <%= form.date_field :start_date, required: true, min: Date.current, class: "form-control px-3" %>
     </div>
     <div>
-      <%= form.label :end_date, class: "text-sm font-medium" %>
-      <%= form.date_field :end_date, required: true, min: Date.current, class: field_classes %>
+      <%= form.label :end_date, class: "form-label" %>
+      <%= form.date_field :end_date, required: true, min: Date.current, class: "form-control px-3" %>
     </div>
   </div>
   <div>
-    <%= form.label :message, class: "text-sm font-medium" %>
-    <%= form.text_area :message, rows: 3, maxlength: 400, placeholder: t("borrows.form.message_placeholder", name: book_copy.owner.first_name), class: field_classes %>
+    <%= form.label :message, class: "form-label" %>
+    <%= form.text_area :message, rows: 3, maxlength: 400, placeholder: t("borrows.form.message_placeholder", name: book_copy.owner.first_name), class: "form-control" %>
   </div>
-  <%= form.submit t("borrows.form.submit"), class: "#{primary_button_classes} w-full" %>
+  <%= form.submit t("borrows.form.submit"), class: "btn btn-primary w-full" %>
 <% end %>

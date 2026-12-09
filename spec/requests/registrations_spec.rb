@@ -36,3 +36,25 @@ RSpec.describe "Inscription et connexion", type: :request do
     expect(response).to redirect_to(root_url)
   end
 end
+
+RSpec.describe "Pages d'authentification", type: :request do
+  it "affiche un message en français si la connexion échoue" do
+    post session_path, params: { email_address: "personne@example.com", password: "mauvais" }
+    follow_redirect!
+    expect(response.body).to include("Adresse e-mail ou mot de passe incorrect")
+  end
+
+  it "affiche la page de mot de passe oublié en français" do
+    get new_password_path
+    expect(response.body).to include("Mot de passe oublié", "Recevoir le lien")
+  end
+
+  it "envoie l'e-mail de réinitialisation en français" do
+    user = create(:user)
+    expect { post passwords_path, params: { email_address: user.email_address } }
+      .to have_enqueued_mail(PasswordsMailer, :reset)
+    mail = PasswordsMailer.reset(user)
+    expect(mail.subject).to eq "Réinitialisation de votre mot de passe Sharespeare"
+    expect(mail.text_part.body.to_s).to include("Bonjour Camille")
+  end
+end

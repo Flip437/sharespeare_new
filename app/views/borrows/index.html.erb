@@ -1,26 +1,23 @@
 <% content_for :title, t(".title") %>
-
-<h1 class="mb-6 text-3xl font-bold"><%= t(".title") %></h1>
-
-<div class="mb-6 flex gap-2 border-b border-gray-200" role="tablist">
-  <% BorrowsController::TABS.each do |tab| %>
-    <%= link_to t(".tabs.#{tab}"), borrows_path(tab:), role: "tab", aria: { selected: @tab == tab },
-                class: "-mb-px border-b-2 px-4 py-2 font-medium #{@tab == tab ? 'border-blue-600 text-blue-700' : 'border-transparent text-gray-600 hover:text-gray-900'}" %>
-  <% end %>
-</div>
+<% page_header t(".title"), t(".subtitle") do %>
+  <div class="mt-6 nav-pills" role="tablist">
+    <% BorrowsController::TABS.each do |tab| %>
+      <%= link_to t(".tabs.#{tab}"), borrows_path(tab:), role: "tab", aria: { selected: @tab == tab }, class: "nav-pill" %>
+    <% end %>
+  </div>
+<% end %>
 
 <% if @borrows.empty? %>
-  <div class="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-gray-600">
-    <%= t(".empty.#{@tab}") %>
-  </div>
+  <div class="empty-state"><%= t(".empty.#{@tab}") %></div>
 <% else %>
-  <ul class="space-y-3" id="borrows">
+  <ul class="space-y-4" id="borrows">
     <% @borrows.each do |borrow| %>
-      <li class="rounded-lg border border-gray-200 bg-white p-4" id="<%= dom_id(borrow) %>">
+      <li class="card card-body" id="<%= dom_id(borrow) %>">
         <div class="flex flex-wrap items-start gap-4">
+          <%= render "books/cover", book_copy: borrow.book_copy, size: "h-20 w-14" %>
           <div class="min-w-0 flex-1">
-            <p class="font-semibold"><%= link_to borrow.book_copy.title, book_path(borrow.book_copy), class: "hover:underline" %></p>
-            <p class="text-sm text-gray-600">
+            <p class="font-bold"><%= link_to borrow.book_copy.title, book_path(borrow.book_copy), class: "hover:text-brand-600" %></p>
+            <p class="text-sm text-muted">
               <% if @tab == "received" %>
                 <%= t(".requested_by", name: borrow.borrower.full_name) %>
               <% else %>
@@ -29,25 +26,23 @@
               · <%= t(".dates", from: l(borrow.start_date, format: :long), to: l(borrow.end_date, format: :long)) %>
             </p>
             <% if borrow.message.present? %>
-              <p class="mt-2 whitespace-pre-line rounded bg-gray-50 p-3 text-sm text-gray-800"><%= borrow.message %></p>
+              <p class="mt-3 whitespace-pre-line rounded-2xl bg-canvas px-4 py-3 text-sm italic">« <%= borrow.message %> »</p>
             <% end %>
           </div>
           <%= status_badge(borrow) %>
         </div>
 
-        <div class="mt-3 flex flex-wrap gap-2">
-          <% if @tab == "received" && borrow.pending? %>
-            <%= button_to t(".actions.accept"), accept_borrow_path(borrow), method: :patch, class: primary_button_classes %>
-            <%= button_to t(".actions.decline"), decline_borrow_path(borrow), method: :patch, class: secondary_button_classes %>
+        <div class="mt-4 flex flex-wrap justify-end gap-2 empty:hidden"><% if @tab == "received" && borrow.pending? %>
+            <%= button_to t(".actions.decline"), decline_borrow_path(borrow), method: :patch, class: "btn btn-neutral" %>
+            <%= button_to t(".actions.accept"), accept_borrow_path(borrow), method: :patch, class: "btn btn-primary" %>
           <% elsif @tab == "received" && borrow.accepted? %>
-            <%= button_to t(".actions.finish"), finish_borrow_path(borrow), method: :patch, class: primary_button_classes %>
-            <%= button_to t(".actions.cancel_lending"), cancel_borrow_path(borrow), method: :patch, class: secondary_button_classes,
+            <%= button_to t(".actions.cancel_lending"), cancel_borrow_path(borrow), method: :patch, class: "btn btn-neutral",
                           form: { data: { turbo_confirm: t(".confirm_cancel_lending") } } %>
+            <%= button_to t(".actions.finish"), finish_borrow_path(borrow), method: :patch, class: "btn btn-primary" %>
           <% elsif @tab == "sent" && borrow.pending? %>
-            <%= button_to t(".actions.cancel"), cancel_borrow_path(borrow), method: :patch, class: secondary_button_classes,
+            <%= button_to t(".actions.cancel"), cancel_borrow_path(borrow), method: :patch, class: "btn btn-neutral",
                           form: { data: { turbo_confirm: t(".confirm_cancel") } } %>
-          <% end %>
-        </div>
+          <% end %></div>
       </li>
     <% end %>
   </ul>

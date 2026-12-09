@@ -71,3 +71,12 @@ RSpec.describe "Catalogue", type: :request do
     end
   end
 end
+
+RSpec.describe "Titre de page", type: :request do
+  it "n'échappe pas deux fois les apostrophes" do
+    user = create(:user)
+    post session_path, params: { email_address: user.email_address, password: "motdepasse123" }
+    get book_path(create(:book_copy, title: "L'Étranger"))
+    expect(response.body).to include("<title>L&#39;Étranger · Sharespeare</title>")
+  end
+end
