@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   resources :bookmarks, only: :index
 
   # Mon profil : informations publiques, puis e-mail et mot de passe
-  resource :profile, only: %i[edit update] do
+  resource :profile, only: %i[edit update destroy] do
     patch :credentials
   end
 

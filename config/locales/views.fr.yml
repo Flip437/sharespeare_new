@@ -263,12 +263,20 @@ fr:
         keep_password: Laisser vide pour le garder
         current_password: Mot de passe actuel
         submit: Mettre à jour
+      destroy:
+        title: Supprimer mon compte
+        hint: Vos livres, vos demandes d'emprunt, vos abonnements, vos notes et votre photo seront définitivement supprimés. C'est irréversible.
+        confirm: Supprimer définitivement votre compte Sharespeare ? Cette action est irréversible.
+        submit: Supprimer mon compte
     update:
       success: Votre profil a été mis à jour.
     credentials:
       success: Vos identifiants ont été mis à jour.
       wrong_password: Le mot de passe actuel est incorrect.
       nothing_to_change: Rien à modifier, l'adresse e-mail et le mot de passe sont inchangés.
+    destroy:
+      success: Votre compte a été supprimé. Au revoir, et merci d'avoir partagé vos livres !
+      wrong_password: Le mot de passe actuel est incorrect.
   admin:
     name: Administration
     tabs:

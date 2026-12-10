@@ -2,9 +2,9 @@ class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
 
-  has_many :book_copies, foreign_key: :owner_id, inverse_of: :owner, dependent: :restrict_with_error
+  has_many :book_copies, foreign_key: :owner_id, inverse_of: :owner, dependent: :destroy
   # Demandes que j'ai faites pour emprunter les livres des autres
-  has_many :borrows, foreign_key: :borrower_id, inverse_of: :borrower, dependent: :restrict_with_error
+  has_many :borrows, foreign_key: :borrower_id, inverse_of: :borrower, dependent: :destroy
   # Demandes reçues sur mes livres
   has_many :lendings, through: :book_copies, source: :borrows
 
@@ -49,6 +49,16 @@ class User < ApplicationRecord
   def following?(user) = follows_given.exists?(followed: user)
   def bookmarked?(book_copy) = bookmarks.exists?(book_copy:)
   def rating_for(book_copy) = ratings.find_by(book_copy:)
+
+  # Un compte ne peut pas être supprimé tant qu'un livre est prêté, dans un sens ou dans l'autre.
+  def ongoing_loans? = borrows.accepted.exists? || lendings.accepted.exists?
+
+  # Supprime le compte et tout ce qui en dépend (livres, demandes, abonnements, notes, photo).
+  def destroy_account!
+    raise ActiveRecord::RecordNotDestroyed.new(I18n.t("activerecord.errors.models.user.ongoing_loans"), self) if ongoing_loans?
+
+    transaction { destroy! }
+  end
 
   def initials = "#{first_name.first}#{last_name.first}".upcase
 

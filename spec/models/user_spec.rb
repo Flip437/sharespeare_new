@@ -36,9 +36,16 @@ RSpec.describe User do
     expect(borrow.borrower.borrows).to contain_exactly(borrow)
   end
 
-  it "ne peut pas être supprimé s'il possède des livres" do
-    owner = create(:book_copy).owner
-    expect(owner.destroy).to be false
-    expect(owner.errors[:base]).to be_present
+  describe "#destroy_account!" do
+    it "supprime aussi ses livres" do
+      owner = create(:book_copy).owner
+      expect { owner.destroy_account! }.to change(BookCopy, :count).by(-1)
+    end
+
+    it "refuse tant qu'un de ses livres est prêté" do
+      borrow = create(:borrow).tap(&:accept!)
+      expect { borrow.lender.destroy_account! }.to raise_error(ActiveRecord::RecordNotDestroyed)
+      expect(User.exists?(borrow.lender.id)).to be(true)
+    end
   end
 end

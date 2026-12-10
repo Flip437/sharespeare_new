@@ -57,6 +57,7 @@ fr:
             followed:
               self: ne peut pas être vous-même
         user:
+          ongoing_loans: Un livre est en cours de prêt (prêté ou emprunté). Le compte pourra être supprimé une fois les livres rendus.
           attributes:
             avatar:
               invalid_type: doit être une image JPEG, PNG ou WebP

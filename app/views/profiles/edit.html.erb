@@ -65,4 +65,23 @@
     </div>
     <div class="flex justify-end"><%= form.submit t(".credentials.submit"), class: "btn btn-primary" %></div>
   <% end %>
+
+  <div class="border-t border-stone-200 pt-10 lg:col-span-2"></div>
+
+  <div>
+    <h2 class="text-xl text-red-800"><%= t(".destroy.title") %></h2>
+    <p class="mt-2 text-sm text-stone-500"><%= t(".destroy.hint") %></p>
+  </div>
+  <%= form_with model: @user, url: profile_path, method: :delete, class: "card card-body space-y-6 ring-red-200", id: "destroy_form",
+                data: { turbo_confirm: t(".destroy.confirm") } do |form| %>
+    <%= render "shared/errors", record: @user if @failed_form == :destroy %>
+    <% if Current.user.ongoing_loans? %>
+      <p class="alert alert-danger"><%= t("activerecord.errors.models.user.ongoing_loans") %></p>
+    <% end %>
+    <div>
+      <%= form.label :current_password, t(".credentials.current_password"), class: "form-label", for: "destroy_current_password" %>
+      <%= form.password_field :current_password, id: "destroy_current_password", required: true, autocomplete: "current-password", maxlength: 72, class: "form-control sm:max-w-xs" %>
+    </div>
+    <div class="flex justify-end"><%= form.submit t(".destroy.submit"), class: "btn btn-danger" %></div>
+  <% end %>
 </div>

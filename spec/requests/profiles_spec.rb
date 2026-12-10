@@ -138,3 +138,42 @@ RSpec.describe "Page d'un lecteur", type: :request do
     expect(response.body).to include(reader_path(reader))
   end
 end
+
+RSpec.describe "Suppression de compte", type: :request do
+  let(:user) { create(:user, password: "motdepasse123") }
+  let(:other) { create(:user) }
+
+  before { sign_in(user) }
+
+  it "exige le mot de passe actuel" do
+    expect { delete profile_path, params: { user: { current_password: "mauvais" } } }.not_to change(User, :count)
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.body).to include("Le mot de passe actuel est incorrect.")
+  end
+
+  it "est refusée tant qu'un livre est prêté" do
+    create(:borrow, borrower: user).accept!
+    expect { delete profile_path, params: { user: { current_password: "motdepasse123" } } }.not_to change(User, :count)
+    expect(response.body).to include("Le compte pourra être supprimé une fois les livres rendus.")
+  end
+
+  it "supprime le compte et tout ce qui en dépend, puis déconnecte" do
+    my_book = create(:book_copy, owner: user)
+    create(:borrow, book_copy: my_book, borrower: other)
+    create(:borrow, borrower: user).tap(&:accept!).tap(&:finish!)
+    rated = create(:book_copy, owner: other)
+    create(:rating, user:, book_copy: rated, score: 5)
+    user.bookmarks.create!(book_copy: rated)
+    user.follows_given.create!(followed: other)
+    other.follows_given.create!(followed: user)
+
+    expect { delete profile_path, params: { user: { current_password: "motdepasse123" } } }
+      .to change(User, :count).by(-1).and change(BookCopy, :count).by(-1).and change(Follow, :count).by(-2)
+    expect(response).to redirect_to(root_path)
+    expect(rated.reload.ratings_count).to eq(0)
+    expect(Bookmark.count).to eq(0)
+
+    get books_path
+    expect(response).to redirect_to(new_session_path)
+  end
+end

@@ -4,7 +4,7 @@
 # - les informations visibles par les voisins (nom, ville, présentation) ;
 # - l'adresse e-mail et le mot de passe, qui demandent le mot de passe actuel.
 class ProfilesController < ApplicationController
-  rate_limit to: 10, within: 3.minutes, only: :credentials,
+  rate_limit to: 10, within: 3.minutes, only: %i[credentials destroy],
              with: -> { redirect_to edit_profile_path, alert: t("profiles.rate_limited") }
 
   # Copie distincte de Current.user : un formulaire invalide ne doit pas
@@ -41,6 +41,20 @@ class ProfilesController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @failed_form = :destroy
+    if !@user.authenticate(params.dig(:user, :current_password).to_s)
+      @user.errors.add(:base, t(".wrong_password"))
+    elsif @user.ongoing_loans?
+      @user.errors.add(:base, t("activerecord.errors.models.user.ongoing_loans"))
+    end
+    return render :edit, status: :unprocessable_entity if @user.errors.any?
+
+    @user.destroy_account!
+    cookies.delete(:session_id)
+    redirect_to root_path, notice: t(".success"), status: :see_other
   end
 
   private
