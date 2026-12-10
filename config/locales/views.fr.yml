@@ -43,7 +43,7 @@ fr:
           text: Un e-mail vous rappelle la date de retour la veille. Le livre repart vers un autre lecteur.
       values:
         title: Gratuit, local, sans algorithme.
-        free: Aucun abonnement, aucune publicité, aucun frais.
+        free: Aucun abonnement, aucun frais.
         local: Des livres à quelques rues, remis en main propre.
         human: Pas de recommandations calculées, seulement les étagères de vos voisins.
   layouts:
