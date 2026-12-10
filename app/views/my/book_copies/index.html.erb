@@ -1,29 +1,32 @@
 <% content_for :title, t(".title") %>
 <% page_header t(".title"), t(".subtitle") do %>
-  <%= link_to t(".new"), new_my_book_copy_path, class: "btn btn-white mt-6" %>
+  <%= link_to t(".new"), new_my_book_copy_path, class: "btn btn-primary mt-8" %>
 <% end %>
 
 <% if @book_copies.empty? %>
   <div class="empty-state"><%= t(".empty") %></div>
 <% else %>
-  <ul class="card divide-y divide-line" id="my_book_copies">
+  <ul class="card divide-y divide-stone-200" id="my_book_copies">
     <% @book_copies.each do |book_copy| %>
-      <li class="flex flex-wrap items-center gap-4 p-5" id="<%= dom_id(book_copy) %>">
-        <%= render "books/cover", book_copy:, size: "h-16 w-12" %>
+      <li class="flex flex-wrap items-center gap-5 p-5 sm:px-6" id="<%= dom_id(book_copy) %>">
+        <%= render "books/cover", book_copy:, size: "w-12", shadow: "shadow-sm" %>
         <div class="min-w-0 flex-1">
-          <p class="font-bold"><%= book_copy.title %></p>
-          <p class="text-sm text-muted"><%= book_copy.author %><%= " · #{book_copy.category}" if book_copy.category.present? %></p>
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="text-lg"><%= book_copy.title %></h3>
+            <%= status_badge(book_copy) %>
+          </div>
+          <p class="text-sm text-stone-500"><%= book_copy.author %><%= " · #{book_copy.category}" if book_copy.category.present? %></p>
           <% if (borrow = book_copy.borrows.find(&:accepted?)) %>
-            <p class="mt-1 text-sm font-medium text-warning">
+            <p class="mt-2 text-sm text-stone-600">
               <%= t(".lent_to", name: borrow.borrower.full_name, date: l(borrow.end_date, format: :long)) %>
             </p>
+            <div class="mt-2 max-w-sm"><%= borrow_progress(borrow) %></div>
           <% elsif (pending = book_copy.borrows.count(&:pending?)).positive? %>
             <p class="mt-1">
               <%= link_to t(".pending_requests", count: pending), borrows_path(tab: :received), class: "btn-link" %>
             </p>
           <% end %>
         </div>
-        <%= status_badge(book_copy) %>
         <div class="flex gap-2">
           <%= link_to t(".edit"), edit_my_book_copy_path(book_copy), class: "btn btn-neutral" %>
           <% unless book_copy.lent? %>

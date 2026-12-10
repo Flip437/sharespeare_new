@@ -1,4 +1,4 @@
-<%= form_with model: [:my, book_copy], class: "card card-body space-y-5" do |form| %>
+<%= form_with model: [:my, book_copy], class: "card card-body space-y-6" do |form| %>
   <%= render "shared/errors", record: book_copy %>
 
   <div class="grid gap-5 sm:grid-cols-2">
@@ -33,7 +33,7 @@
     <div>
       <%= form.label :status, class: "form-label" %>
       <% if book_copy.lent? %>
-        <p class="pt-2 text-sm text-muted"><%= status_badge(book_copy) %> <%= t(".lent_hint") %></p>
+        <p class="flex items-center gap-2 pt-2 text-sm text-stone-500"><%= status_badge(book_copy) %> <%= t(".lent_hint") %></p>
       <% else %>
         <%= form.select :status, BookCopy::OWNER_STATUSES.map { [ BookCopy.human_attribute_name("status.#{it}"), it ] }, {}, class: "form-control" %>
       <% end %>

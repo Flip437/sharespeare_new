@@ -1,20 +1,20 @@
 <% content_for :title, t(".title") %>
 <% page_header t(".title"), t(".subtitle") %>
 
-<%= form_with url: lookup_my_book_copies_path, method: :get, class: "card card-body mb-6 flex flex-col gap-4 sm:flex-row sm:items-end", id: "isbn_lookup" do |form| %>
+<%= form_with url: lookup_my_book_copies_path, method: :get, class: "mb-8 flex flex-col gap-4 rounded-2xl bg-emerald-950 p-6 text-emerald-50 sm:flex-row sm:items-end sm:p-8", id: "isbn_lookup" do |form| %>
   <div class="flex-1">
-    <%= form.label :isbn, t(".lookup_label"), class: "form-label" %>
+    <%= form.label :isbn, t(".lookup_label"), class: "mb-2 block font-serif text-xl text-emerald-50" %>
     <%= form.text_field :isbn, value: @isbn, required: true, inputmode: "numeric", autocomplete: "off",
                         autofocus: @book_copy.title.blank?, placeholder: "978…", class: "form-control" %>
-    <p class="mt-1.5 text-xs text-muted"><%= t(".lookup_hint") %></p>
+    <p class="mt-2 text-sm text-emerald-200/70"><%= t(".lookup_hint") %></p>
   </div>
-  <%= form.submit t(".lookup_submit"), name: nil, class: "btn btn-neutral sm:mb-6", data: { turbo_submits_with: t(".lookup_pending") } %>
+  <%= form.submit t(".lookup_submit"), name: nil, class: "btn btn-accent sm:mb-8", data: { turbo_submits_with: t(".lookup_pending") } %>
 <% end %>
 
 <% if @book_copy.cover_url.present? || @book_copy.title.present? %>
-  <div class="mb-6 flex items-center gap-4 px-1">
-    <%= render "books/cover", book_copy: @book_copy, size: "h-24 w-16" %>
-    <p class="text-sm text-muted"><%= t(".check_before_saving") %></p>
+  <div class="mb-6 flex items-center gap-5 px-1">
+    <%= render "books/cover", book_copy: @book_copy, size: "w-16" %>
+    <p class="text-sm text-stone-600"><%= t(".check_before_saving") %></p>
   </div>
 <% end %>
 

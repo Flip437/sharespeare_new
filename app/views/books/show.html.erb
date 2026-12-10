@@ -1,48 +1,49 @@
 <% content_for :title, @book_copy.title %>
-<% page_header @book_copy.title, @book_copy.author do %>
-  <p class="mt-4"><%= link_to t(".back"), books_path, class: "text-sm font-semibold text-white/85 hover:text-white" %></p>
-<% end %>
 
-<div class="grid gap-8 md:grid-cols-3">
-  <div class="card card-body md:col-span-2">
-    <div class="flex flex-col gap-6 sm:flex-row">
-      <%= render "books/cover", book_copy: @book_copy, size: "h-56 w-40" %>
-      <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-2">
-          <%= status_badge(@book_copy) %>
-          <% if @book_copy.category.present? %>
-            <span class="badge badge-default"><%= @book_copy.category %></span>
-          <% end %>
-        </div>
-        <% if @book_copy.description.present? %>
-          <div class="mt-4 whitespace-pre-line leading-relaxed"><%= @book_copy.description %></div>
-        <% end %>
-        <% if @book_copy.isbn.present? %>
-          <p class="mt-4 text-xs text-muted"><%= BookCopy.human_attribute_name(:isbn) %> : <%= @book_copy.isbn %></p>
-        <% end %>
-        <p class="mt-4 text-sm text-muted">
-          <%= t(".owned_by", name: @book_copy.owner.first_name) %><%= ", #{@book_copy.owner.city}" if @book_copy.owner.city.present? %>
-        </p>
-      </div>
+<p class="pt-8"><%= link_to t(".back"), books_path, class: "btn-link" %></p>
+
+<div class="mt-8 grid gap-12 lg:grid-cols-[16rem_1fr_20rem]">
+  <%= render "books/cover", book_copy: @book_copy, size: "w-48 lg:w-full" %>
+
+  <div class="min-w-0">
+    <% if @book_copy.category.present? %>
+      <p class="text-sm font-medium tracking-widest text-emerald-800 uppercase"><%= @book_copy.category %></p>
+    <% end %>
+    <h1 class="mt-2 text-4xl leading-tight sm:text-5xl"><%= @book_copy.title %></h1>
+    <p class="mt-2 text-lg text-stone-600"><%= @book_copy.author %></p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-stone-600">
+      <%= status_badge(@book_copy) %>
+      <span><%= t(".owned_by", name: @book_copy.owner.first_name) %><%= ", #{@book_copy.owner.city}" if @book_copy.owner.city.present? %></span>
     </div>
+
+    <% if @book_copy.description.present? %>
+      <div class="mt-8 max-w-prose leading-relaxed whitespace-pre-line text-stone-700"><%= @book_copy.description %></div>
+    <% end %>
+    <% if @book_copy.isbn.present? %>
+      <p class="mt-6 text-xs text-stone-500"><%= BookCopy.human_attribute_name(:isbn) %> : <%= @book_copy.isbn %></p>
+    <% end %>
   </div>
 
   <aside class="card card-body h-fit" id="borrow_box">
     <% if @book_copy.owner == Current.user %>
-      <p><%= t(".yours") %></p>
+      <p class="font-serif text-lg"><%= t(".yours") %></p>
       <%= link_to t(".edit"), edit_my_book_copy_path(@book_copy), class: "btn btn-neutral mt-4" %>
     <% elsif @my_active_borrow %>
-      <p class="font-semibold"><%= t(".already_requested") %></p>
+      <p class="font-serif text-lg"><%= t(".already_requested") %></p>
       <p class="mt-3"><%= status_badge(@my_active_borrow) %></p>
-      <p class="mt-3 text-sm text-muted">
+      <p class="mt-3 text-sm text-stone-500">
         <%= t(".dates", from: l(@my_active_borrow.start_date, format: :long), to: l(@my_active_borrow.end_date, format: :long)) %>
       </p>
+      <% if @my_active_borrow.accepted? %>
+        <div class="mt-4"><%= borrow_progress(@my_active_borrow) %></div>
+      <% end %>
       <%= link_to t(".see_requests"), borrows_path, class: "btn-link mt-4 inline-block" %>
     <% elsif @book_copy.available? %>
-      <h2 class="mb-4 text-lg"><%= t(".request_title") %></h2>
+      <h2 class="mb-5 text-xl"><%= t(".request_title") %></h2>
       <%= render "borrows/form", book_copy: @book_copy, borrow: @borrow %>
     <% else %>
-      <p class="text-muted"><%= t(".not_available") %></p>
+      <p class="font-serif text-lg text-stone-500 italic"><%= t(".not_available") %></p>
     <% end %>
   </aside>
 </div>

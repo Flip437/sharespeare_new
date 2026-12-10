@@ -9,7 +9,7 @@ fr:
         other: "%{count} erreurs empêchent l'enregistrement :"
   layouts:
     footer:
-      tagline: les livres se prêtent entre voisins.
+      tagline: Les livres se prêtent entre voisins.
     navigation:
       browse: Parcourir
       my_books: Mes livres
@@ -18,6 +18,7 @@ fr:
         one: Une demande en attente
         other: "%{count} demandes en attente"
       sign_out: Se déconnecter
+      add_book: Ajouter un livre
       sign_in: Se connecter
       sign_up: Créer un compte
   sessions:
@@ -100,14 +101,36 @@ fr:
   books:
     index:
       title: Parcourir les livres
-      subtitle: Les bibliothèques de vos voisins, à portée de main.
+      hero_html: La bibliothèque de vos voisins, <em class="text-emerald-800">à deux rues de chez vous.</em>
+      eyebrow:
+        one: "%{city} · %{count} livre à emprunter"
+        other: "%{city} · %{count} livres à emprunter"
+      nearby: Près de chez vous
       search: Rechercher
-      search_placeholder: Titre ou auteur
+      search_placeholder: Un titre, un auteur…
+      zip_placeholder: Code postal
+      latest: Nouveautés près de chez vous
+      results:
+        one: Un livre trouvé
+        other: "%{count} livres trouvés"
+      at: chez %{name}
       all_categories: Toutes les catégories
       available_only: Disponibles uniquement
-      reset: Réinitialiser
-      submit: Filtrer
+      reset: Effacer les filtres
+      submit: Chercher
       empty: Aucun livre ne correspond à votre recherche.
+    activity:
+      title: Vos demandes
+      pending_intro:
+        one: Un voisin attend votre réponse. Un livre prêté, c'est un lecteur de plus.
+        other: "%{count} voisins attendent votre réponse. Un livre prêté, c'est un lecteur de plus."
+      ongoing_intro: Vos emprunts et vos prêts en cours.
+      see_all: Tous les emprunts →
+      wants_html: <strong class="font-semibold">%{name}</strong> aimerait emprunter <em class="font-serif">%{title}</em>
+      dates: "%{from} → %{to}"
+      you_read_html: Vous lisez <em class="font-serif">%{title}</em>, prêté par <strong class="font-semibold">%{name}</strong>
+      reads_html: <strong class="font-semibold">%{name}</strong> lit <em class="font-serif">%{title}</em>
+      return_on: À rendre le %{date}
     show:
       back: ← Retour aux livres
       owned_by: Proposé par %{name}
@@ -124,6 +147,15 @@ fr:
       message_placeholder: Un petit mot pour %{name}…
     create:
       success: Votre demande pour « %{title} » a été envoyée.
+    progress:
+      label: Durée de l'emprunt écoulée
+      today: À rendre aujourd'hui
+      days_left:
+        one: J-1
+        other: J-%{count}
+      overdue:
+        one: En retard d'un jour
+        other: En retard de %{count} jours
     transitions:
       accept: Vous avez accepté de prêter « %{title} ».
       decline: Vous avez refusé la demande pour « %{title} ».

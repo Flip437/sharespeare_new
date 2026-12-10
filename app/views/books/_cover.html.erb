@@ -1,7 +1,10 @@
+<%# size : classes de taille, par ex. "w-16" ou "w-full" ; le ratio 2/3 est fixe. %>
+<% shadow = local_assigns.fetch(:shadow, "shadow-[4px_6px_16px_-4px_rgb(0_0_0/0.25)]") %>
 <% if book_copy.cover_url.present? %>
-  <%= image_tag book_copy.cover_url, alt: "", class: "#{size} flex-none rounded-md bg-canvas object-cover shadow-card", loading: "lazy" %>
+  <%= image_tag book_copy.cover_url, alt: "", loading: "lazy",
+                class: "#{size} aspect-[2/3] flex-none rounded-sm bg-stone-200 object-cover #{shadow}" %>
 <% else %>
-  <div class="<%= size %> flex flex-none items-center justify-center rounded-md bg-gradient-to-br from-brand-400 to-brand-700 text-2xl font-bold text-white shadow-card" aria-hidden="true">
-    <%= book_copy.title.first.upcase %>
+  <div class="<%= size %> <%= shadow %> grid aspect-[2/3] flex-none place-items-center overflow-hidden rounded-sm bg-emerald-900 p-2 text-center font-serif leading-tight text-emerald-50 @container" aria-hidden="true">
+    <span class="text-[clamp(0.6rem,14cqw,1.25rem)]"><%= book_copy.title %></span>
   </div>
 <% end %>

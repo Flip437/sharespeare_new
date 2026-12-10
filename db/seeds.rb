@@ -18,23 +18,29 @@ end
 books = {
   camille: [
     [ "Le Comte de Monte-Cristo", "Alexandre Dumas", "Roman" ],
-    [ "Fondation", "Isaac Asimov", "Science-fiction & fantasy" ]
+    [ "Fondation", "Isaac Asimov", "Science-fiction & fantasy", "9780553293357" ]
   ],
   bruno: [
-    [ "Germinal", "Émile Zola", "Roman" ],
-    [ "Astérix le Gaulois", "René Goscinny", "BD & manga" ],
-    [ "Sapiens", "Yuval Noah Harari", "Essai" ]
+    [ "Germinal", "Émile Zola", "Roman", "9782253004226" ],
+    [ "Astérix le Gaulois", "René Goscinny", "BD & manga", "9782012101333" ],
+    [ "Sapiens", "Yuval Noah Harari", "Essai", "9780062316097" ]
   ],
   olga: [
-    [ "L'Étranger", "Albert Camus", "Roman" ],
-    [ "Dune", "Frank Herbert", "Science-fiction & fantasy" ],
-    [ "Le Petit Prince", "Antoine de Saint-Exupéry", "Jeunesse" ]
+    [ "L'Étranger", "Albert Camus", "Roman", "9782070360024" ],
+    [ "Dune", "Frank Herbert", "Science-fiction & fantasy", "9780441172719" ],
+    [ "Le Petit Prince", "Antoine de Saint-Exupéry", "Jeunesse", "9782070612758" ]
   ]
 }
 
 books.each do |key, list|
-  list.each do |title, author, category|
-    people[key].book_copies.find_or_create_by!(title:) { |b| b.assign_attributes(author:, category:) }
+  list.each do |title, author, category, isbn|
+    book = people[key].book_copies.find_or_initialize_by(title:)
+    book.author ||= author
+    book.category ||= category
+    # Couvertures d'Open Library, pour que le catalogue de développement ait de l'allure.
+    book.cover_url ||= "https://covers.openlibrary.org/b/isbn/#{isbn}-L.jpg" if isbn
+    book.isbn ||= isbn
+    book.save!
   end
 end
 

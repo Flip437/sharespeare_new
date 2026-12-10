@@ -1,45 +1,66 @@
 <% content_for :title, t(".title") %>
-<% page_header t(".title"), t(".subtitle") %>
+<% page_header t(".hero_html"), eyebrow: t(".eyebrow", count: @available_count, city: Current.user.city.presence || t(".nearby")) do %>
+  <%= form_with url: books_path, method: :get, class: "mt-10 flex max-w-2xl items-center gap-2 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-stone-200 focus-within:ring-emerald-800", id: "book_search" do |form| %>
+    <%= form.hidden_field :category, value: @filters[:category] if @filters[:category].present? %>
+    <%= form.hidden_field :available, value: @filters[:available] if @filters[:available].present? %>
+    <%= form.label :q, t(".search"), class: "sr-only" %>
+    <%= form.search_field :q, value: @filters[:q], placeholder: t(".search_placeholder"),
+                          class: "min-w-0 flex-1 bg-transparent px-5 py-2 placeholder:text-stone-400 focus:outline-none" %>
+    <%= form.label :zip_code, User.human_attribute_name(:zip_code), class: "sr-only" %>
+    <%= form.text_field :zip_code, value: @filters[:zip_code], inputmode: "numeric", maxlength: 5,
+                        placeholder: t(".zip_placeholder"),
+                        class: "hidden w-36 border-l border-stone-200 px-4 py-2 placeholder:text-stone-400 focus:outline-none sm:block" %>
+    <%= form.submit t(".submit"), name: nil, class: "btn btn-primary py-2.5" %>
+  <% end %>
 
-<%= form_with url: books_path, method: :get, class: "card card-body mb-10 grid gap-4 sm:grid-cols-4 sm:items-end" do |form| %>
-  <div class="sm:col-span-2">
-    <%= form.label :q, t(".search"), class: "form-label" %>
-    <%= form.search_field :q, value: @filters[:q], placeholder: t(".search_placeholder"), class: "form-control" %>
-  </div>
-  <div>
-    <%= form.label :category, BookCopy.human_attribute_name(:category), class: "form-label" %>
-    <%= form.select :category, BookCopy::CATEGORIES, { selected: @filters[:category], include_blank: t(".all_categories") }, class: "form-control" %>
-  </div>
-  <div>
-    <%= form.label :zip_code, User.human_attribute_name(:zip_code), class: "form-label" %>
-    <%= form.text_field :zip_code, value: @filters[:zip_code], inputmode: "numeric", placeholder: Current.user.zip_code, class: "form-control" %>
-  </div>
-  <div class="flex items-center gap-2 sm:col-span-2">
-    <%= form.check_box :available, { checked: @filters[:available] == "1", class: "form-check" }, "1", nil %>
-    <%= form.label :available, t(".available_only"), class: "text-sm" %>
-  </div>
-  <div class="flex gap-3 sm:col-span-2 sm:justify-end">
-    <%= link_to t(".reset"), books_path, class: "btn btn-neutral" %>
-    <%= form.submit t(".submit"), name: nil, class: "btn btn-primary" %>
-  </div>
+  <nav class="mt-6 flex flex-wrap gap-2" aria-label="<%= BookCopy.human_attribute_name(:category) %>">
+    <%= link_to t(".all_categories"), books_path(@filters.except(:category)), class: "chip", aria: { current: @filters[:category].blank? } %>
+    <% BookCopy::CATEGORIES.each do |category| %>
+      <%= link_to category, books_path(@filters.merge(category:)), class: "chip", aria: { current: @filters[:category] == category } %>
+    <% end %>
+  </nav>
 <% end %>
 
+<div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-stone-200 pt-8">
+  <h2 class="text-2xl"><%= @filters.except(:available).any? ? t(".results", count: @book_copies.size) : t(".latest") %></h2>
+  <div class="flex items-center gap-6 text-sm">
+    <% available = @filters[:available] == "1" %>
+    <%= link_to books_path(available ? @filters.except(:available) : @filters.merge(available: "1")),
+                class: "flex items-center gap-2 text-stone-600 hover:text-stone-900", role: "switch", aria: { checked: available } do %>
+      <span class="relative inline-flex h-5 w-9 rounded-full p-0.5 transition <%= available ? 'bg-emerald-800' : 'bg-stone-300' %>">
+        <span class="size-4 rounded-full bg-white shadow-sm transition <%= 'translate-x-4' if available %>"></span>
+      </span>
+      <%= t(".available_only") %>
+    <% end %>
+    <% if @filters.any? %>
+      <%= link_to t(".reset"), books_path, class: "btn-link" %>
+    <% end %>
+  </div>
+</div>
+
 <% if @book_copies.empty? %>
-  <div class="empty-state"><%= t(".empty") %></div>
+  <div class="empty-state mt-8"><%= t(".empty") %></div>
 <% else %>
-  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="book_copies">
+  <ul class="mt-8 grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4" id="book_copies">
     <% @book_copies.each do |book_copy| %>
       <li id="<%= dom_id(book_copy) %>">
-        <%= link_to book_path(book_copy), class: "card-link flex h-full gap-4 p-4" do %>
-          <%= render "books/cover", book_copy:, size: "h-28 w-20" %>
-          <div class="flex min-w-0 flex-1 flex-col">
-            <p class="font-bold leading-snug"><%= book_copy.title %></p>
-            <p class="text-sm text-muted"><%= book_copy.author %></p>
-            <p class="mt-auto pt-2 text-xs text-muted"><%= [book_copy.owner.first_name, book_copy.owner.city].compact_blank.join(" · ") %></p>
-            <div class="mt-2"><%= status_badge(book_copy) %></div>
+        <%= link_to book_path(book_copy), class: "group block" do %>
+          <div class="transition group-hover:-translate-y-1">
+            <%= render "books/cover", book_copy:, size: "w-full" %>
           </div>
+          <% if book_copy.category.present? %>
+            <p class="mt-4 text-xs tracking-wider text-stone-500 uppercase"><%= book_copy.category %></p>
+          <% end %>
+          <h3 class="<%= book_copy.category.present? ? 'mt-1' : 'mt-4' %> text-lg leading-snug group-hover:text-emerald-900"><%= book_copy.title %></h3>
+          <p class="text-sm text-stone-600"><%= book_copy.author %></p>
+          <p class="mt-2 flex items-center gap-2 text-xs text-stone-500">
+            <span class="size-1.5 flex-none rounded-full <%= ApplicationHelper::STATUS_DOTS[book_copy.status] %>"></span>
+            <span><%= BookCopy.human_attribute_name("status.#{book_copy.status}") %> · <%= t(".at", name: book_copy.owner.first_name) %><%= ", #{book_copy.owner.city}" if book_copy.owner.city.present? %></span>
+          </p>
         <% end %>
       </li>
     <% end %>
   </ul>
 <% end %>
+
+<%= render "books/activity", pending_requests: @pending_requests, ongoing_borrows: @ongoing_borrows %>

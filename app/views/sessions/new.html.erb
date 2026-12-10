@@ -1,7 +1,7 @@
 <% content_for :title, t(".title") %>
 <% page_header t(".title"), t(".subtitle") %>
 
-<div class="card card-body mx-auto max-w-md sm:p-8">
+<div class="card card-body max-w-md">
   <%= form_with url: session_url, class: "space-y-5" do |form| %>
     <div>
       <%= form.label :email_address, User.human_attribute_name(:email_address), class: "form-label" %>

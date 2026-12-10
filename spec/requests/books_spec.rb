@@ -80,3 +80,25 @@ RSpec.describe "Titre de page", type: :request do
     expect(response.body).to include("<title>L&#39;Étranger · Sharespeare</title>")
   end
 end
+
+RSpec.describe "Bandeau « Vos demandes »", type: :request do
+  let(:user) { create(:user, first_name: "Olga") }
+  let(:bruno) { create(:user, first_name: "Bruno") }
+
+  before { sign_in(user) }
+
+  it "n'apparaît pas sans demande ni emprunt" do
+    get books_path
+    expect(response.body).not_to include('id="activity"')
+  end
+
+  it "montre les demandes à traiter et les emprunts en cours avec leur avancement" do
+    create(:borrow, book_copy: create(:book_copy, owner: user, title: "Dune"), borrower: bruno)
+    lent = create(:borrow, book_copy: create(:book_copy, owner: user, title: "Fondation"), borrower: bruno,
+                           end_date: Date.current + 10)
+    lent.accept!
+
+    get books_path
+    expect(response.body).to include('id="activity"', "Dune", "Fondation", 'role="progressbar"', "J-10")
+  end
+end

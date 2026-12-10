@@ -32,3 +32,6 @@
 # Divers
 .DS_Store
 /.ruby-lsp
+
+# Notes locales
+/user.txt

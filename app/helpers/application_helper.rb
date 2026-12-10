@@ -1,44 +1,69 @@
 module ApplicationHelper
   def nav_link(name = nil, path = nil, &block)
     path, name = name, capture(&block) if block
-    active = current_page?(path.to_s.split("?").first)
-    link_to name, path, class: "navbar-link", aria: { current: (active ? "page" : nil) }
+    base = path.to_s.split("?").first
+    active = current_page?(base) || (base == books_path && current_page?(root_path))
+    link_to name, path, class: "nav-link", aria: { current: (active ? "page" : nil) }
   end
 
-  STATUS_BADGES = {
-    "available" => "badge-success",
-    "lent" => "badge-warning",
-    "available_soon" => "badge-info",
-    "lost" => "badge-default",
-    "pending" => "badge-warning",
-    "accepted" => "badge-success",
-    "declined" => "badge-danger",
-    "cancelled" => "badge-default",
-    "finished" => "badge-info"
+  # Couleur de la pastille devant chaque statut.
+  STATUS_DOTS = {
+    "available" => "bg-emerald-600",
+    "lent" => "bg-stone-400",
+    "available_soon" => "bg-amber-500",
+    "lost" => "bg-red-400",
+    "pending" => "bg-amber-500",
+    "accepted" => "bg-emerald-600",
+    "declined" => "bg-red-400",
+    "cancelled" => "bg-stone-400",
+    "finished" => "bg-sky-500"
   }.freeze
 
-  def status_badge(record)
-    tag.span record.class.human_attribute_name("status.#{record.status}"),
-             class: "badge #{STATUS_BADGES[record.status]}"
+  def status_badge(record, colors: "bg-stone-100 text-stone-700")
+    tag.span class: "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium #{colors}" do
+      safe_join([ tag.span(class: "size-1.5 rounded-full #{STATUS_DOTS[record.status]}", aria: { hidden: true }),
+                  record.class.human_attribute_name("status.#{record.status}") ])
+    end
   end
 
-  # En-tête de page en dégradé, à la manière des « page-header » du Now UI Kit.
-  def page_header(title, subtitle = nil, &block)
+  # Titre de page : un surtitre facultatif, un grand titre à empattements, un sous-titre.
+  def page_header(title, subtitle = nil, eyebrow: nil, &block)
     content_for :header do
-      tag.header class: "page-header" do
-        tag.div class: "container mx-auto max-w-5xl px-5 pt-10 pb-20" do
-          safe_join([
-            tag.h1(title, class: "text-3xl sm:text-4xl"),
-            (tag.p(subtitle, class: "mt-2 max-w-2xl text-white/85") if subtitle),
-            (capture(&block) if block)
-          ].compact)
-        end
+      tag.header class: "mx-auto w-full max-w-6xl px-6 pt-12 pb-10" do
+        safe_join([
+          (tag.p(eyebrow, class: "mb-3 text-sm font-medium tracking-widest text-emerald-800 uppercase") if eyebrow),
+          tag.h1(title, class: "text-4xl leading-tight sm:text-5xl"),
+          (tag.p(subtitle, class: "mt-3 max-w-2xl text-stone-600") if subtitle),
+          (capture(&block) if block)
+        ].compact)
       end
     end
   end
 
-  def field_classes = "form-control"
-  def primary_button_classes = "btn btn-primary"
-  def secondary_button_classes = "btn btn-neutral"
-  def danger_button_classes = "btn btn-danger"
+  # Barre qui montre le temps écoulé d'un emprunt en cours.
+  # tone: :light sur fond clair, :dark sur fond vert foncé.
+  def borrow_progress(borrow, tone: :light)
+    percent = (borrow.elapsed_ratio * 100).round
+    bar = borrow.overdue? ? "bg-red-500" : (tone == :dark ? "bg-amber-300" : "bg-emerald-700")
+    track = tone == :dark ? "bg-white/10" : "bg-stone-200"
+    label = tone == :dark ? "text-emerald-200/70" : (borrow.overdue? ? "text-red-700" : "text-stone-500")
+
+    tag.div class: "flex items-center gap-3" do
+      safe_join([
+        tag.div(class: "h-1.5 flex-1 overflow-hidden rounded-full #{track}", role: "progressbar",
+                aria: { valuenow: percent, valuemin: 0, valuemax: 100, label: t("borrows.progress.label") }) do
+          tag.div(class: "h-full rounded-full #{bar}", style: "width: #{percent}%")
+        end,
+        tag.span(borrow_countdown(borrow), class: "text-xs font-medium whitespace-nowrap tabular-nums #{label}")
+      ])
+    end
+  end
+
+  def borrow_countdown(borrow)
+    days = borrow.days_left
+    if days.negative? then t("borrows.progress.overdue", count: -days)
+    elsif days.zero? then t("borrows.progress.today")
+    else t("borrows.progress.days_left", count: days)
+    end
+  end
 end

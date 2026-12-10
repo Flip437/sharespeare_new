@@ -116,4 +116,22 @@ RSpec.describe Borrow do
       expect { other.update_column(:status, "accepted") }.to raise_error(ActiveRecord::RecordNotUnique)
     end
   end
+
+  describe "avancement" do
+    let(:borrow) { build(:borrow, start_date: Date.new(2027, 1, 1), end_date: Date.new(2027, 1, 10), status: "accepted") }
+
+    it "calcule les jours restants et la part écoulée" do
+      expect(borrow.days_left(Date.new(2027, 1, 6))).to eq(4)
+      expect(borrow.elapsed_ratio(Date.new(2027, 1, 5))).to eq(0.5)
+      expect(borrow.elapsed_ratio(Date.new(2026, 12, 20))).to eq(0.0)
+      expect(borrow.elapsed_ratio(Date.new(2027, 2, 1))).to eq(1.0)
+    end
+
+    it "est en retard après la date de retour, seulement s'il est en cours" do
+      expect(borrow.overdue?(Date.new(2027, 1, 10))).to be(false)
+      expect(borrow.overdue?(Date.new(2027, 1, 11))).to be(true)
+      borrow.status = "finished"
+      expect(borrow.overdue?(Date.new(2027, 1, 11))).to be(false)
+    end
+  end
 end

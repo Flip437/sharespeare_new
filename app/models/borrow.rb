@@ -46,6 +46,17 @@ class Borrow < ApplicationRecord
   def cancel!  = transition_to!(:cancelled)
   def finish!  = transition_to!(:finished)
 
+  # Jours restants avant la date de retour (négatif en cas de retard).
+  def days_left(today = Date.current) = (end_date - today).to_i
+
+  def overdue?(today = Date.current) = accepted? && today > end_date
+
+  # Part de la durée de l'emprunt déjà écoulée, entre 0 et 1.
+  def elapsed_ratio(today = Date.current)
+    total = (end_date - start_date).to_i + 1
+    ((today - start_date).to_i + 1).fdiv(total).clamp(0.0, 1.0)
+  end
+
   def can_transition_to?(new_status)
     TRANSITIONS.fetch(status, []).include?(new_status.to_s)
   end
