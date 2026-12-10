@@ -3,6 +3,10 @@ fr:
     formats:
       long: "%-d %B %Y"
       month_year: "%B %Y"
+  pagination:
+    label: Pages
+    previous: ← Précédent
+    next: Suivant →
   shared:
     errors:
       title:

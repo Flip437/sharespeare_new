@@ -226,6 +226,10 @@ GEM
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
     ostruct (0.6.3)
+    pagy (43.8.9)
+      json
+      uri
+      yaml
     parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -431,6 +435,7 @@ GEM
       base64
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
+    yaml (0.4.0)
     zeitwerk (2.8.3)
 
 PLATFORMS
@@ -457,6 +462,7 @@ DEPENDENCIES
   jbuilder
   kamal
   letter_opener_web (~> 3.0)
+  pagy (~> 43.8)
   pg (~> 1.1)
   propshaft
   puma (>= 5.0)

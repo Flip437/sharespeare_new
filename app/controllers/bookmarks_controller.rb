@@ -3,7 +3,7 @@ class BookmarksController < ApplicationController
   before_action :set_book_copy, only: %i[create destroy]
 
   def index
-    @book_copies = Current.user.bookmarked_books.listed.includes(:owner).order("bookmarks.created_at DESC")
+    @pagy, @book_copies = pagy(Current.user.bookmarked_books.listed.includes(:owner).order("bookmarks.created_at DESC"))
   end
 
   def create

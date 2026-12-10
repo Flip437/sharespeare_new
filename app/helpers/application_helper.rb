@@ -16,6 +16,34 @@ module ApplicationHelper
     end
   end
 
+  # Navigation entre les pages (Pagy), aux couleurs du thème.
+  # Affiche toutes les pages s'il y en a peu, sinon la première, la dernière et celles autour de la page courante.
+  def pagination(pagy)
+    return if pagy.last.to_i <= 1
+
+    link = ->(label, page, **opts) { link_to label, pagy.page_url(page), class: "grid h-9 min-w-9 place-items-center rounded-full px-3 hover:bg-stone-200", **opts }
+    items = pagination_series(pagy.page, pagy.last).map do |page|
+      case page
+      when :gap then tag.span("…", class: "px-2 text-stone-400")
+      when pagy.page then tag.span(page, class: "grid h-9 min-w-9 place-items-center rounded-full bg-emerald-900 px-3 text-white", aria: { current: "page" })
+      else link.(page, page)
+      end
+    end
+    previous = pagy.previous ? link.(t("pagination.previous"), :previous, rel: "prev") : nil
+    following = pagy.next ? link.(t("pagination.next"), :next, rel: "next") : nil
+
+    tag.nav class: "mt-12 flex flex-wrap items-center justify-center gap-1 text-sm", aria: { label: t("pagination.label") } do
+      safe_join([ previous, *items, following ].compact)
+    end
+  end
+
+  def pagination_series(page, last)
+    return (1..last).to_a if last <= 7
+
+    window = ([ page - 1, 2 ].max..[ page + 1, last - 1 ].min).to_a
+    [ 1, (:gap if window.first > 2), *window, (:gap if window.last < last - 1), last ].compact
+  end
+
   # Couleur de la pastille devant chaque statut.
   STATUS_DOTS = {
     "available" => "bg-emerald-600",

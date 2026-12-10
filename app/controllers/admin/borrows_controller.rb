@@ -9,6 +9,7 @@ module Admin
         when nil then @borrows
         else @borrows.where(status: @status)
         end
+      @pagy, @borrows = pagy(@borrows, limit: 50)
     end
   end
 end

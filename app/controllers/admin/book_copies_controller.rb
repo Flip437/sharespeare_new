@@ -9,6 +9,7 @@ module Admin
         pattern = "%#{BookCopy.sanitize_sql_like(@q)}%"
         @book_copies = @book_copies.where("title ILIKE :p OR author ILIKE :p OR isbn ILIKE :p", p: pattern)
       end
+      @pagy, @book_copies = pagy(@book_copies, limit: 50)
     end
 
     # Modération : retirer un livre du catalogue (impossible tant qu'il est prêté).

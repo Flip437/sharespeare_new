@@ -30,7 +30,7 @@
   <dl class="grid grid-cols-3 gap-3 self-start lg:grid-cols-1">
     <div class="card p-5">
       <dt class="text-xs tracking-wider text-stone-500 uppercase"><%= t(".books_count") %></dt>
-      <dd class="mt-1 font-serif text-3xl text-emerald-900"><%= @book_copies.size %></dd>
+      <dd class="mt-1 font-serif text-3xl text-emerald-900"><%= @pagy.count %></dd>
     </div>
     <div class="card p-5">
       <dt class="text-xs tracking-wider text-stone-500 uppercase"><%= t(".lendings_count") %></dt>
@@ -53,5 +53,6 @@
         <%= render "books/book_card", book_copy:, show_owner: false %>
       <% end %>
     </ul>
+    <%= pagination(@pagy) %>
   <% end %>
 </section>

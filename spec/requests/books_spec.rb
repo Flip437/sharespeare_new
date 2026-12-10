@@ -102,3 +102,19 @@ RSpec.describe "Bandeau « Vos demandes »", type: :request do
     expect(response.body).to include('id="activity"', "Dune", "Fondation", 'role="progressbar"', "J-10")
   end
 end
+
+RSpec.describe "Pagination du catalogue", type: :request do
+  it "affiche 24 livres par page, avec la navigation" do
+    sign_in(create(:user))
+    owner = create(:user)
+    25.times { |i| create(:book_copy, owner:, title: "Livre #{i + 1}", created_at: i.minutes.ago) }
+
+    get books_path
+    expect(response.body.scan(/id="book_copy_\d+"/).size).to eq(24)
+    expect(response.body).to include('aria-label="Pages"', "Suivant →")
+
+    get books_path(page: 2)
+    expect(response.body.scan(/id="book_copy_\d+"/).size).to eq(1)
+    expect(response.body).to include("Livre 25")
+  end
+end

@@ -2,7 +2,7 @@
 class ReadersController < ApplicationController
   def show
     @reader = User.find(params[:id])
-    @book_copies = @reader.book_copies.listed.order(created_at: :desc)
+    @pagy, @book_copies = pagy(@reader.book_copies.listed.order(created_at: :desc))
     @lendings_count = @reader.lendings.where(status: %w[accepted finished]).count
   end
 end

@@ -1,12 +1,11 @@
 # Catalogue : les livres des autres lecteurs, et la fiche d'un livre.
 class BooksController < ApplicationController
-  PER_PAGE = 48
-
   def index
     @filters = params.permit(:q, :category, :zip_code, :available, :following).to_h.symbolize_keys.compact_blank
-    @book_copies = BookCopy.search(**@filters.except(:following)).where.not(owner: Current.user)
-                           .includes(:owner).order(created_at: :desc).limit(PER_PAGE)
-    @book_copies = @book_copies.where(owner: Current.user.followed_readers) if @filters[:following] == "1"
+    scope = BookCopy.search(**@filters.except(:following)).where.not(owner: Current.user)
+                    .includes(:owner).order(created_at: :desc)
+    scope = scope.where(owner: Current.user.followed_readers) if @filters[:following] == "1"
+    @pagy, @book_copies = pagy(scope)
     @available_count = BookCopy.listed.available.where.not(owner: Current.user).count
     @pending_requests = Current.user.lendings.pending.includes(:borrower, :book_copy).order(:created_at).limit(3)
     @ongoing_borrows = ongoing_borrows.first(3)

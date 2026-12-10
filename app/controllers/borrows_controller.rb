@@ -9,12 +9,13 @@ class BorrowsController < ApplicationController
 
   def index
     @tab = TABS.include?(params[:tab]) ? params[:tab] : "sent"
-    @borrows =
+    scope =
       if @tab == "received"
         Current.user.lendings.includes(:borrower, :book_copy)
       else
         Current.user.borrows.includes(book_copy: :owner)
       end.order(Arel.sql("CASE borrows.status WHEN 'pending' THEN 0 WHEN 'accepted' THEN 1 ELSE 2 END"), created_at: :desc)
+    @pagy, @borrows = pagy(scope)
   end
 
   def create

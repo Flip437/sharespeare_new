@@ -23,7 +23,7 @@
 <% end %>
 
 <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-stone-200 pt-8">
-  <h2 class="text-2xl"><%= @filters.except(:available, :following).any? ? t(".results", count: @book_copies.size) : t(".latest") %></h2>
+  <h2 class="text-2xl"><%= @filters.except(:available, :following).any? ? t(".results", count: @pagy.count) : t(".latest") %></h2>
   <div class="flex flex-wrap items-center gap-6 text-sm">
     <% { available: t(".available_only"), following: t(".following_only") }.each do |filter, label| %>
       <% on = @filters[filter] == "1" %>
@@ -49,6 +49,7 @@
       <%= render "books/book_card", book_copy: %>
     <% end %>
   </ul>
+  <%= pagination(@pagy) %>
 <% end %>
 
 <%= render "books/activity", pending_requests: @pending_requests, ongoing_borrows: @ongoing_borrows %>

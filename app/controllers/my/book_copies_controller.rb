@@ -5,7 +5,7 @@ module My
                with: -> { redirect_to new_my_book_copy_path, alert: t("my.book_copies.lookup.rate_limited") }
 
     def index
-      @book_copies = Current.user.book_copies.includes(borrows: :borrower).order(:title)
+      @pagy, @book_copies = pagy(Current.user.book_copies.includes(borrows: :borrower).order(:title))
     end
 
     def new

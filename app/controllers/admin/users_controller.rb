@@ -7,6 +7,7 @@ module Admin
         pattern = "%#{User.sanitize_sql_like(@q)}%"
         @users = @users.where("first_name ILIKE :p OR last_name ILIKE :p OR email_address ILIKE :p OR city ILIKE :p", p: pattern)
       end
+      @pagy, @users = pagy(@users, limit: 50)
     end
 
     def show
