@@ -2,6 +2,7 @@ fr:
   date:
     formats:
       long: "%-d %B %Y"
+      month_year: "%B %Y"
   shared:
     errors:
       title:
@@ -19,6 +20,9 @@ fr:
         other: "%{count} demandes en attente"
       sign_out: Se déconnecter
       add_book: Ajouter un livre
+      account_menu: Menu du compte
+      my_profile: Mon profil
+      settings: Modifier mon profil
       sign_in: Se connecter
       sign_up: Créer un compte
   sessions:
@@ -133,7 +137,7 @@ fr:
       return_on: À rendre le %{date}
     show:
       back: ← Retour aux livres
-      owned_by: Proposé par %{name}
+      owned_by_html: Proposé par %{name}
       yours: C'est un de vos livres.
       edit: Modifier
       already_requested: Vous avez déjà une demande en cours pour ce livre.
@@ -181,6 +185,41 @@ fr:
         cancel_lending: Le prêt n'a pas eu lieu
       confirm_cancel: Annuler cette demande ?
       confirm_cancel_lending: Annuler ce prêt ? Le livre redeviendra disponible.
+  profiles:
+    rate_limited: Trop de tentatives, réessayez dans quelques minutes.
+    edit:
+      title: Modifier mon profil
+      subtitle: Ce que vos voisins voient de vous, et vos identifiants de connexion.
+      see_public: Voir mon profil public →
+      profile:
+        title: Profil public
+        hint: Votre nom, votre ville et votre présentation apparaissent sur votre page et sur vos livres. Le code postal sert à la recherche et n'est pas affiché.
+        description_placeholder: Ce que vous aimez lire, vos auteurs préférés, où vous croiser…
+        submit: Enregistrer le profil
+      credentials:
+        title: Connexion
+        hint: Pour modifier votre e-mail ou votre mot de passe, confirmez avec votre mot de passe actuel. Changer de mot de passe déconnecte vos autres appareils.
+        new_password: Nouveau mot de passe
+        keep_password: Laisser vide pour le garder
+        current_password: Mot de passe actuel
+        submit: Mettre à jour
+    update:
+      success: Votre profil a été mis à jour.
+    credentials:
+      success: Vos identifiants ont été mis à jour.
+      wrong_password: Le mot de passe actuel est incorrect.
+      nothing_to_change: Rien à modifier, l'adresse e-mail et le mot de passe sont inchangés.
+  readers:
+    show:
+      member_since: Membre depuis %{date}
+      edit: Modifier mon profil
+      no_description_mine: Vous n'avez pas encore écrit de présentation.
+      add_description: En ajouter une
+      books_count: Livres partagés
+      lendings_count: Prêts
+      my_books: Mes livres
+      books: Les livres de %{name}
+      empty: Aucun livre partagé pour le moment.
   my:
     book_copies:
       index:

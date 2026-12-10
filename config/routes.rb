@@ -8,6 +8,14 @@ Rails.application.routes.draw do
     resources :borrows, only: :create
   end
 
+  # Mon profil : informations publiques, puis e-mail et mot de passe
+  resource :profile, only: %i[edit update] do
+    patch :credentials
+  end
+
+  # Page publique d'un lecteur et de ses livres
+  resources :readers, only: :show
+
   # Gestion de ma bibliothèque
   namespace :my do
     resources :book_copies, path: "books", except: :show do

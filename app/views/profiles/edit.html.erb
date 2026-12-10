@@ -1,0 +1,54 @@
+<% content_for :title, t(".title") %>
+<% page_header t(".title"), t(".subtitle") do %>
+  <p class="mt-6"><%= link_to t(".see_public"), reader_path(@user), class: "btn-link" %></p>
+<% end %>
+
+<div class="grid gap-10 lg:grid-cols-[16rem_1fr]">
+  <div>
+    <h2 class="text-xl"><%= t(".profile.title") %></h2>
+    <p class="mt-2 text-sm text-stone-500"><%= t(".profile.hint") %></p>
+  </div>
+  <%= form_with model: @user, url: profile_path, method: :patch, class: "card card-body space-y-6", id: "profile_form" do |form| %>
+    <%= render "shared/errors", record: @user if @failed_form == :profile %>
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div><%= form.label :first_name, class: "form-label" %><%= form.text_field :first_name, required: true, autocomplete: "given-name", class: "form-control" %></div>
+      <div><%= form.label :last_name, class: "form-label" %><%= form.text_field :last_name, required: true, autocomplete: "family-name", class: "form-control" %></div>
+      <div><%= form.label :city, class: "form-label" %><%= form.text_field :city, autocomplete: "address-level2", class: "form-control" %></div>
+      <div><%= form.label :zip_code, class: "form-label" %><%= form.text_field :zip_code, inputmode: "numeric", maxlength: 5, autocomplete: "postal-code", class: "form-control" %></div>
+    </div>
+    <div>
+      <%= form.label :description, class: "form-label" %>
+      <%= form.text_area :description, rows: 5, maxlength: 1000, placeholder: t(".profile.description_placeholder"), class: "form-control" %>
+    </div>
+    <div class="flex justify-end"><%= form.submit t(".profile.submit"), class: "btn btn-primary" %></div>
+  <% end %>
+
+  <div class="border-t border-stone-200 pt-10 lg:col-span-2"></div>
+
+  <div>
+    <h2 class="text-xl"><%= t(".credentials.title") %></h2>
+    <p class="mt-2 text-sm text-stone-500"><%= t(".credentials.hint") %></p>
+  </div>
+  <%= form_with model: @user, url: credentials_profile_path, method: :patch, class: "card card-body space-y-6", id: "credentials_form" do |form| %>
+    <%= render "shared/errors", record: @user if @failed_form == :credentials %>
+    <div>
+      <%= form.label :email_address, class: "form-label" %>
+      <%= form.email_field :email_address, required: true, autocomplete: "username", class: "form-control" %>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <%= form.label :password, t(".credentials.new_password"), class: "form-label" %>
+        <%= form.password_field :password, autocomplete: "new-password", minlength: 8, maxlength: 72, placeholder: t(".credentials.keep_password"), class: "form-control" %>
+      </div>
+      <div>
+        <%= form.label :password_confirmation, class: "form-label" %>
+        <%= form.password_field :password_confirmation, autocomplete: "new-password", maxlength: 72, class: "form-control" %>
+      </div>
+    </div>
+    <div class="border-t border-stone-200 pt-6">
+      <%= form.label :current_password, t(".credentials.current_password"), class: "form-label" %>
+      <%= form.password_field :current_password, required: true, autocomplete: "current-password", maxlength: 72, class: "form-control sm:max-w-xs" %>
+    </div>
+    <div class="flex justify-end"><%= form.submit t(".credentials.submit"), class: "btn btn-primary" %></div>
+  <% end %>
+</div>

@@ -1,0 +1,119 @@
+require "rails_helper"
+
+RSpec.describe "Mon profil", type: :request do
+  let(:user) { create(:user, first_name: "Olga", email_address: "olga@example.com", password: "motdepasse123") }
+
+  it "exige d'être connecté" do
+    get edit_profile_path
+    expect(response).to redirect_to(new_session_path)
+  end
+
+  context "connecté" do
+    before { sign_in(user) }
+
+    it "affiche les deux formulaires" do
+      get edit_profile_path
+      expect(response.body).to include('id="profile_form"', 'id="credentials_form"', "Profil public")
+    end
+
+    describe "profil public" do
+      it "met à jour le nom, la ville et la présentation" do
+        patch profile_path, params: { user: { city: "Lyon 3e", description: "J'aime Camus." } }
+        expect(response).to redirect_to(reader_path(user))
+        expect(user.reload).to have_attributes(city: "Lyon 3e", description: "J'aime Camus.")
+      end
+
+      it "réaffiche le formulaire avec les erreurs" do
+        patch profile_path, params: { user: { first_name: "", zip_code: "123" } }
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response.body).to include("Prénom doit être rempli(e)")
+        expect(user.reload.first_name).to eq("Olga")
+      end
+
+      it "ignore l'e-mail et le mot de passe" do
+        patch profile_path, params: { user: { first_name: "Olga", email_address: "pirate@example.com", password: "nouveaumdp1" } }
+        expect(user.reload.email_address).to eq("olga@example.com")
+        expect(user.authenticate("motdepasse123")).to be_truthy
+      end
+    end
+
+    describe "identifiants" do
+      def update_credentials(**attrs)
+        patch credentials_profile_path, params: { user: { email_address: user.email_address, current_password: "motdepasse123" }.merge(attrs) }
+      end
+
+      it "refuse sans le bon mot de passe actuel" do
+        update_credentials(email_address: "nouvelle@example.com", current_password: "mauvais")
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response.body).to include("Le mot de passe actuel est incorrect.")
+        expect(user.reload.email_address).to eq("olga@example.com")
+      end
+
+      it "change l'adresse e-mail en gardant le mot de passe" do
+        update_credentials(email_address: "Nouvelle@Example.com ", password: "", password_confirmation: "")
+        expect(response).to redirect_to(edit_profile_path)
+        expect(user.reload.email_address).to eq("nouvelle@example.com")
+        expect(user.authenticate("motdepasse123")).to be_truthy
+      end
+
+      it "refuse une adresse déjà prise" do
+        create(:user, email_address: "prise@example.com")
+        update_credentials(email_address: "prise@example.com")
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(user.reload.email_address).to eq("olga@example.com")
+      end
+
+      it "exige la confirmation du nouveau mot de passe" do
+        update_credentials(password: "nouveaumdp1", password_confirmation: "")
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(user.reload.authenticate("motdepasse123")).to be_truthy
+      end
+
+      it "change le mot de passe et déconnecte les autres appareils" do
+        other_device = user.sessions.create!
+        update_credentials(password: "nouveaumdp1", password_confirmation: "nouveaumdp1")
+        expect(response).to redirect_to(edit_profile_path)
+        expect(user.reload.authenticate("nouveaumdp1")).to be_truthy
+        expect(Session.exists?(other_device.id)).to be(false)
+        expect(user.sessions.count).to eq(1)
+      end
+
+      it "signale quand rien ne change" do
+        update_credentials
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response.body).to include("Rien à modifier")
+      end
+    end
+  end
+end
+
+RSpec.describe "Page d'un lecteur", type: :request do
+  let(:user) { create(:user) }
+  let(:reader) { create(:user, first_name: "Bruno", last_name: "Durand", description: "Fan de Zola.", zip_code: "69100") }
+
+  before { sign_in(user) }
+
+  it "montre sa présentation et ses livres, sans son code postal ni ses livres perdus" do
+    create(:book_copy, owner: reader, title: "Germinal")
+    create(:book_copy, owner: reader, title: "Livre perdu", status: :lost)
+    get reader_path(reader)
+    expect(response.body).to include("Bruno Durand", "Fan de Zola.", "Germinal")
+    expect(response.body).not_to include("Livre perdu")
+    expect(response.body).not_to include("69100")
+    expect(edit_links_in_page).to be_empty
+  end
+
+  it "propose de modifier son propre profil" do
+    get reader_path(user)
+    expect(edit_links_in_page).to be_present
+  end
+
+  # Liens « Modifier » dans le contenu de la page, hors menu du compte.
+  def edit_links_in_page = Nokogiri::HTML5(response.body).css("main a[href='#{edit_profile_path}']")
+
+  it "est accessible depuis la fiche d'un livre" do
+    book = create(:book_copy, owner: reader)
+    get book_path(book)
+    expect(response.body).to include(reader_path(reader))
+  end
+end

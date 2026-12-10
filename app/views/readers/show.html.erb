@@ -1,0 +1,49 @@
+<% content_for :title, @reader.full_name %>
+
+<header class="flex flex-wrap items-center gap-6 pt-12 pb-10">
+  <%= avatar(@reader, size: "size-20 text-2xl") %>
+  <div class="min-w-0 flex-1">
+    <h1 class="text-4xl sm:text-5xl"><%= @reader.full_name %></h1>
+    <p class="mt-2 text-stone-600">
+      <%= [ @reader.city, t(".member_since", date: l(@reader.created_at.to_date, format: :month_year)) ].compact_blank.join(" · ") %>
+    </p>
+  </div>
+  <% if @reader == Current.user %>
+    <%= link_to t(".edit"), edit_profile_path, class: "btn btn-neutral" %>
+  <% end %>
+</header>
+
+<div class="grid gap-12 lg:grid-cols-[1fr_16rem]">
+  <div>
+    <% if @reader.description.present? %>
+      <p class="max-w-prose font-serif text-xl leading-relaxed whitespace-pre-line text-stone-700"><%= @reader.description %></p>
+    <% elsif @reader == Current.user %>
+      <p class="font-serif text-lg text-stone-500 italic">
+        <%= t(".no_description_mine") %> <%= link_to t(".add_description"), edit_profile_path, class: "btn-link not-italic" %>
+      </p>
+    <% end %>
+  </div>
+  <dl class="grid grid-cols-2 gap-4 self-start">
+    <div class="card p-5">
+      <dt class="text-xs tracking-wider text-stone-500 uppercase"><%= t(".books_count") %></dt>
+      <dd class="mt-1 font-serif text-3xl text-emerald-900"><%= @book_copies.size %></dd>
+    </div>
+    <div class="card p-5">
+      <dt class="text-xs tracking-wider text-stone-500 uppercase"><%= t(".lendings_count") %></dt>
+      <dd class="mt-1 font-serif text-3xl text-emerald-900"><%= @lendings_count %></dd>
+    </div>
+  </dl>
+</div>
+
+<section class="mt-16 border-t border-stone-200 pt-8">
+  <h2 class="text-2xl"><%= @reader == Current.user ? t(".my_books") : t(".books", name: @reader.first_name) %></h2>
+  <% if @book_copies.empty? %>
+    <div class="empty-state mt-8"><%= t(".empty") %></div>
+  <% else %>
+    <ul class="mt-8 grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4" id="reader_books">
+      <% @book_copies.each do |book_copy| %>
+        <%= render "books/book_card", book_copy:, show_owner: false %>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

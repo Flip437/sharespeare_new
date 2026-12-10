@@ -43,22 +43,7 @@
 <% else %>
   <ul class="mt-8 grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4" id="book_copies">
     <% @book_copies.each do |book_copy| %>
-      <li id="<%= dom_id(book_copy) %>">
-        <%= link_to book_path(book_copy), class: "group block" do %>
-          <div class="transition group-hover:-translate-y-1">
-            <%= render "books/cover", book_copy:, size: "w-full" %>
-          </div>
-          <% if book_copy.category.present? %>
-            <p class="mt-4 text-xs tracking-wider text-stone-500 uppercase"><%= book_copy.category %></p>
-          <% end %>
-          <h3 class="<%= book_copy.category.present? ? 'mt-1' : 'mt-4' %> text-lg leading-snug group-hover:text-emerald-900"><%= book_copy.title %></h3>
-          <p class="text-sm text-stone-600"><%= book_copy.author %></p>
-          <p class="mt-2 flex items-center gap-2 text-xs text-stone-500">
-            <span class="size-1.5 flex-none rounded-full <%= ApplicationHelper::STATUS_DOTS[book_copy.status] %>"></span>
-            <span><%= BookCopy.human_attribute_name("status.#{book_copy.status}") %> · <%= t(".at", name: book_copy.owner.first_name) %><%= ", #{book_copy.owner.city}" if book_copy.owner.city.present? %></span>
-          </p>
-        <% end %>
-      </li>
+      <%= render "books/book_card", book_copy: %>
     <% end %>
   </ul>
 <% end %>

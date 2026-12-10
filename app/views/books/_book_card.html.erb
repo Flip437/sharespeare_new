@@ -1,0 +1,19 @@
+<% show_owner = local_assigns.fetch(:show_owner, true) %>
+<li id="<%= dom_id(book_copy) %>">
+  <%= link_to book_path(book_copy), class: "group block" do %>
+    <div class="transition group-hover:-translate-y-1">
+      <%= render "books/cover", book_copy:, size: "w-full" %>
+    </div>
+    <% if book_copy.category.present? %>
+      <p class="mt-4 text-xs tracking-wider text-stone-500 uppercase"><%= book_copy.category %></p>
+    <% end %>
+    <h3 class="<%= book_copy.category.present? ? 'mt-1' : 'mt-4' %> text-lg leading-snug group-hover:text-emerald-900"><%= book_copy.title %></h3>
+    <p class="text-sm text-stone-600"><%= book_copy.author %></p>
+    <p class="mt-2 flex items-center gap-2 text-xs text-stone-500">
+      <span class="size-1.5 flex-none rounded-full <%= ApplicationHelper::STATUS_DOTS[book_copy.status] %>"></span>
+      <span>
+        <%= BookCopy.human_attribute_name("status.#{book_copy.status}") %><% if show_owner %> · <%= t("books.index.at", name: book_copy.owner.first_name) %><%= ", #{book_copy.owner.city}" if book_copy.owner.city.present? %><% end %>
+      </span>
+    </p>
+  <% end %>
+</li>

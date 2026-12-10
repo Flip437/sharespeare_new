@@ -15,12 +15,15 @@
       </div>
       <%= link_to t(".add_book"), new_my_book_copy_path, class: "btn btn-neutral hidden py-1.5 sm:inline-flex" %>
       <details class="relative">
-        <summary class="grid size-9 cursor-pointer list-none place-items-center rounded-full bg-emerald-900 text-sm font-medium text-emerald-50 hover:bg-emerald-800"
-                 title="<%= Current.user.full_name %>">
-          <%= Current.user.first_name.first.upcase %><%= Current.user.last_name.first.upcase %>
+        <summary class="cursor-pointer list-none rounded-full hover:opacity-90" title="<%= Current.user.full_name %>">
+          <%= avatar(Current.user) %>
+          <span class="sr-only"><%= t(".account_menu") %></span>
         </summary>
         <div class="absolute right-0 mt-2 w-56 rounded-xl bg-white p-2 text-sm shadow-lg ring-1 ring-stone-200">
           <p class="px-3 py-2 text-stone-500"><%= Current.user.full_name %></p>
+          <%= link_to t(".my_profile"), reader_path(Current.user), class: "block rounded-lg px-3 py-2 hover:bg-stone-100" %>
+          <%= link_to t(".settings"), edit_profile_path, class: "block rounded-lg px-3 py-2 hover:bg-stone-100" %>
+          <hr class="my-2 border-stone-200">
           <div class="md:hidden">
             <%= link_to t(".browse"), books_path, class: "block rounded-lg px-3 py-2 hover:bg-stone-100" %>
             <%= link_to t(".my_books"), my_book_copies_path, class: "block rounded-lg px-3 py-2 hover:bg-stone-100" %>

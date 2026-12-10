@@ -6,6 +6,13 @@ module ApplicationHelper
     link_to name, path, class: "nav-link", aria: { current: (active ? "page" : nil) }
   end
 
+  # Pastille ronde avec les initiales du lecteur.
+  def avatar(user, size: "size-9 text-sm")
+    tag.span "#{user.first_name.first}#{user.last_name.first}".upcase,
+             class: "grid #{size} flex-none place-items-center rounded-full bg-emerald-900 font-medium text-emerald-50",
+             aria: { hidden: true }
+  end
+
   # Couleur de la pastille devant chaque statut.
   STATUS_DOTS = {
     "available" => "bg-emerald-600",
