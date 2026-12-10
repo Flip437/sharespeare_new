@@ -69,3 +69,40 @@ RSpec.describe "Mes livres", type: :request do
     expect(other.reload.title).not_to eq "Piraté"
   end
 end
+
+RSpec.describe "Ajout d'un livre par ISBN", type: :request do
+  let(:user) { create(:user) }
+
+  before { sign_in(user) }
+
+  it "pré-remplit le formulaire avec les informations trouvées" do
+    stub_google_books(body: fixture_json("google_books_letranger.json"))
+    get lookup_my_book_copies_path, params: { isbn: "9782070360024" }
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Livre trouvé sur Google Books", 'value="L&#39;étranger"', 'value="Albert Camus"')
+    expect(response.body).to include('<option selected="selected" value="Roman">')
+    expect(BookCopy.count).to eq 0
+  end
+
+  it "prévient si j'ai déjà ce livre" do
+    create(:book_copy, owner: user, isbn: "9782070360024")
+    stub_google_books(body: fixture_json("google_books_letranger.json"))
+    get lookup_my_book_copies_path, params: { isbn: "9782070360024" }
+    expect(response.body).to include("Vous avez déjà un livre avec cet ISBN")
+  end
+
+  it "laisse remplir à la main si rien n'est trouvé" do
+    stub_google_books
+    stub_open_library
+    get lookup_my_book_copies_path, params: { isbn: "9782070360024" }
+    expect(response.body).to include("Aucun livre trouvé", 'value="9782070360024"')
+  end
+
+  it "reste utilisable si les services sont indisponibles" do
+    stub_google_books(status: 500)
+    stub_open_library(status: 500)
+    get lookup_my_book_copies_path, params: { isbn: "9782070360024" }
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("indisponible pour le moment")
+  end
+end

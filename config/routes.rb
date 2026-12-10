@@ -10,7 +10,9 @@ Rails.application.routes.draw do
 
   # Gestion de ma bibliothèque
   namespace :my do
-    resources :book_copies, path: "books", except: :show
+    resources :book_copies, path: "books", except: :show do
+      get :lookup, on: :collection
+    end
   end
 
   # Mes demandes d'emprunt (envoyées et reçues)

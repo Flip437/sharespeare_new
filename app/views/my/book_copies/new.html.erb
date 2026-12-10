@@ -1,3 +1,21 @@
 <% content_for :title, t(".title") %>
 <% page_header t(".title"), t(".subtitle") %>
+
+<%= form_with url: lookup_my_book_copies_path, method: :get, class: "card card-body mb-6 flex flex-col gap-4 sm:flex-row sm:items-end", id: "isbn_lookup" do |form| %>
+  <div class="flex-1">
+    <%= form.label :isbn, t(".lookup_label"), class: "form-label" %>
+    <%= form.text_field :isbn, value: @isbn, required: true, inputmode: "numeric", autocomplete: "off",
+                        autofocus: @book_copy.title.blank?, placeholder: "978…", class: "form-control" %>
+    <p class="mt-1.5 text-xs text-muted"><%= t(".lookup_hint") %></p>
+  </div>
+  <%= form.submit t(".lookup_submit"), name: nil, class: "btn btn-neutral sm:mb-6", data: { turbo_submits_with: t(".lookup_pending") } %>
+<% end %>
+
+<% if @book_copy.cover_url.present? || @book_copy.title.present? %>
+  <div class="mb-6 flex items-center gap-4 px-1">
+    <%= render "books/cover", book_copy: @book_copy, size: "h-24 w-16" %>
+    <p class="text-sm text-muted"><%= t(".check_before_saving") %></p>
+  </div>
+<% end %>
+
 <%= render "form", book_copy: @book_copy %>

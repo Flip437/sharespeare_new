@@ -1,6 +1,8 @@
 module My
   class BookCopiesController < ApplicationController
     before_action :set_book_copy, only: %i[edit update destroy]
+    rate_limit to: 20, within: 1.minute, only: :lookup,
+               with: -> { redirect_to new_my_book_copy_path, alert: t("my.book_copies.lookup.rate_limited") }
 
     def index
       @book_copies = Current.user.book_copies.includes(borrows: :borrower).order(:title)
@@ -8,6 +10,27 @@ module My
 
     def new
       @book_copy = Current.user.book_copies.new
+    end
+
+    # Pré-remplit le formulaire d'ajout à partir de l'ISBN (Google Books, puis Open Library).
+    def lookup
+      @isbn = params[:isbn].to_s.strip
+      result = BookLookup.find(@isbn)
+      if result
+        @book_copy = Current.user.book_copies.new(result.to_book_copy_attributes)
+        flash.now[:notice] = t(".found", source: result.source)
+        if Current.user.book_copies.exists?(isbn: result.isbn)
+          flash.now[:alert] = t(".already_owned")
+        end
+      else
+        @book_copy = Current.user.book_copies.new(isbn: @isbn)
+        flash.now[:alert] = t(".not_found")
+      end
+      render :new
+    rescue BookLookup::Unavailable
+      @book_copy = Current.user.book_copies.new(isbn: @isbn)
+      flash.now[:alert] = t(".unavailable")
+      render :new
     end
 
     def create

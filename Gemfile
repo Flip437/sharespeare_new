@@ -66,3 +66,5 @@ gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
 gem "rails-i18n", "~> 8.1"
 
 gem "factory_bot_rails", "~> 6.5", groups: [ :development, :test ]
+
+gem "webmock", "~> 5.0", group: :test

@@ -133,6 +133,17 @@ fr:
       new:
         title: Ajouter un livre
         subtitle: Il apparaîtra dans le catalogue de vos voisins.
+        lookup_label: Vous avez l'ISBN ?
+        lookup_hint: Le numéro à 10 ou 13 chiffres au dos du livre, près du code-barres. On remplit la fiche pour vous.
+        lookup_submit: Remplir la fiche
+        lookup_pending: Recherche…
+        check_before_saving: Vérifiez les informations ci-dessous avant d'enregistrer.
+      lookup:
+        found: Livre trouvé sur %{source}.
+        already_owned: Vous avez déjà un livre avec cet ISBN dans votre bibliothèque.
+        not_found: Aucun livre trouvé pour cet ISBN. Vous pouvez remplir la fiche à la main.
+        unavailable: La recherche par ISBN est indisponible pour le moment. Vous pouvez remplir la fiche à la main.
+        rate_limited: Trop de recherches d'affilée, réessayez dans une minute.
       edit:
         title: Modifier « %{title} »
       form:
