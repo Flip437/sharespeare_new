@@ -1,7 +1,7 @@
 <% content_for :title, @reader.full_name %>
 
 <header class="flex flex-wrap items-center gap-6 pt-12 pb-10">
-  <%= avatar(@reader, size: "size-20 text-2xl") %>
+  <%= avatar(@reader, size: "size-24 text-3xl", variant: :large) %>
   <div class="min-w-0 flex-1">
     <h1 class="text-4xl sm:text-5xl"><%= @reader.full_name %></h1>
     <p class="mt-2 text-stone-600">

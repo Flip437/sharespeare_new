@@ -46,7 +46,7 @@ class ProfilesController < ApplicationController
   private
 
   def profile_params
-    params.expect(user: %i[first_name last_name city zip_code description])
+    params.expect(user: %i[first_name last_name city zip_code description avatar remove_avatar])
   end
 
   # Seuls les champs remplis comptent ; la confirmation suit toujours le mot de passe.

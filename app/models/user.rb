@@ -8,6 +8,18 @@ class User < ApplicationRecord
   # Demandes reçues sur mes livres
   has_many :lendings, through: :book_copies, source: :borrows
 
+  AVATAR_TYPES = %w[image/jpeg image/png image/webp].freeze
+  AVATAR_MAX_SIZE = 5.megabytes
+
+  has_one_attached :avatar do |attachable|
+    attachable.variant :thumb, resize_to_fill: [ 96, 96 ], format: :webp
+    attachable.variant :large, resize_to_fill: [ 320, 320 ], format: :webp
+  end
+
+  # Case « supprimer ma photo » du formulaire de profil.
+  attribute :remove_avatar, :boolean
+  after_save { avatar.purge_later if remove_avatar && avatar.attached? }
+
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :first_name, :last_name, :city, with: ->(v) { v.strip }
   normalizes :zip_code, with: ->(v) { v.gsub(/\s/, "") }
@@ -18,8 +30,18 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, allow_nil: true
   validates :zip_code, format: { with: /\A\d{5}\z/ }, allow_blank: true
   validates :description, length: { maximum: 1000 }
+  validate :avatar_is_a_reasonable_image, if: -> { attachment_changes["avatar"] }
 
   def full_name
     "#{first_name} #{last_name}"
+  end
+
+  def initials = "#{first_name.first}#{last_name.first}".upcase
+
+  private
+
+  def avatar_is_a_reasonable_image
+    errors.add(:avatar, :invalid_type) unless avatar.content_type.in?(AVATAR_TYPES)
+    errors.add(:avatar, :too_big, max: AVATAR_MAX_SIZE / 1.megabyte) if avatar.byte_size > AVATAR_MAX_SIZE
   end
 end

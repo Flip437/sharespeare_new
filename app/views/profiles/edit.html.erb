@@ -10,6 +10,20 @@
   </div>
   <%= form_with model: @user, url: profile_path, method: :patch, class: "card card-body space-y-6", id: "profile_form" do |form| %>
     <%= render "shared/errors", record: @user if @failed_form == :profile %>
+    <div class="flex flex-wrap items-center gap-6">
+      <%= avatar(Current.user, size: "size-20 text-2xl", variant: :large) %>
+      <div class="min-w-0 flex-1">
+        <%= form.label :avatar, class: "form-label" %>
+        <%= form.file_field :avatar, accept: User::AVATAR_TYPES.join(","),
+                            class: "block w-full text-sm text-stone-600 file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-stone-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-stone-800 hover:file:bg-stone-200" %>
+        <p class="mt-1.5 text-xs text-stone-500"><%= t(".profile.avatar_hint", max: User::AVATAR_MAX_SIZE / 1.megabyte) %></p>
+        <% if Current.user.avatar.attached? %>
+          <label class="mt-2 flex items-center gap-2 text-sm text-stone-600">
+            <%= form.check_box :remove_avatar, class: "form-check" %> <%= t(".profile.remove_avatar") %>
+          </label>
+        <% end %>
+      </div>
+    </div>
     <div class="grid gap-6 sm:grid-cols-2">
       <div><%= form.label :first_name, class: "form-label" %><%= form.text_field :first_name, required: true, autocomplete: "given-name", class: "form-control" %></div>
       <div><%= form.label :last_name, class: "form-label" %><%= form.text_field :last_name, required: true, autocomplete: "family-name", class: "form-control" %></div>

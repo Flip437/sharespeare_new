@@ -228,6 +228,8 @@ fr:
       profile:
         title: Profil public
         hint: Votre nom, votre ville et votre présentation apparaissent sur votre page et sur vos livres. Le code postal sert à la recherche et n'est pas affiché.
+        avatar_hint: JPEG, PNG ou WebP, %{max} Mo maximum. Elle sera recadrée en carré.
+        remove_avatar: Supprimer ma photo
         description_placeholder: Ce que vous aimez lire, vos auteurs préférés, où vous croiser…
         submit: Enregistrer le profil
       credentials:

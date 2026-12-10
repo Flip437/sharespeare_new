@@ -5,11 +5,15 @@ module ApplicationHelper
     link_to name, path, class: "nav-link", aria: { current: (active ? "page" : nil) }
   end
 
-  # Pastille ronde avec les initiales du lecteur.
-  def avatar(user, size: "size-9 text-sm")
-    tag.span "#{user.first_name.first}#{user.last_name.first}".upcase,
-             class: "grid #{size} flex-none place-items-center rounded-full bg-emerald-900 font-medium text-emerald-50",
-             aria: { hidden: true }
+  # Photo du lecteur, ou pastille ronde avec ses initiales.
+  # variant : :thumb (petits formats) ou :large (page du lecteur).
+  def avatar(user, size: "size-9 text-sm", variant: :thumb)
+    if user.avatar.attached? && user.avatar.persisted?
+      image_tag user.avatar.variant(variant), alt: "", class: "#{size} flex-none rounded-full bg-stone-200 object-cover"
+    else
+      tag.span user.initials, class: "grid #{size} flex-none place-items-center rounded-full bg-emerald-900 font-medium text-emerald-50",
+                              aria: { hidden: true }
+    end
   end
 
   # Couleur de la pastille devant chaque statut.

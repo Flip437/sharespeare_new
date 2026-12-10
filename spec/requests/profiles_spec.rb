@@ -1,6 +1,8 @@
 require "rails_helper"
 
 RSpec.describe "Mon profil", type: :request do
+  include ActiveJob::TestHelper
+
   let(:user) { create(:user, first_name: "Olga", email_address: "olga@example.com", password: "motdepasse123") }
 
   it "exige d'être connecté" do
@@ -28,6 +30,25 @@ RSpec.describe "Mon profil", type: :request do
         expect(response).to have_http_status(:unprocessable_entity)
         expect(response.body).to include("Prénom doit être rempli(e)")
         expect(user.reload.first_name).to eq("Olga")
+      end
+
+      it "ajoute puis supprime une photo de profil" do
+        patch profile_path, params: { user: { avatar: fixture_file_upload("avatar.png", "image/png") } }
+        expect(user.reload.avatar).to be_attached
+
+        get reader_path(user)
+        expect(response.body).to include("/rails/active_storage/representations/")
+
+        patch profile_path, params: { user: { remove_avatar: "1" } }
+        perform_enqueued_jobs
+        expect(user.reload.avatar).not_to be_attached
+      end
+
+      it "refuse un fichier qui n'est pas une image" do
+        patch profile_path, params: { user: { avatar: fixture_file_upload("not_an_image.txt", "text/plain") } }
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response.body).to include("doit être une image JPEG, PNG ou WebP")
+        expect(user.reload.avatar).not_to be_attached
       end
 
       it "ignore l'e-mail et le mot de passe" do
