@@ -36,6 +36,7 @@ module My
     def create
       @book_copy = Current.user.book_copies.new(book_copy_params)
       if @book_copy.save
+        NotifyFollowersJob.perform_later(@book_copy)
         redirect_to my_book_copies_path, notice: t(".success", title: @book_copy.title)
       else
         render :new, status: :unprocessable_entity

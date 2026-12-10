@@ -1,0 +1,7 @@
+<%= t(".greeting", name: @follower.first_name) %>
+
+<%= t(".intro", name: @owner.full_name, title: @book.title, author: @book.author) %>
+
+<%= t(".cta") %> : <%= book_url(@book) %>
+
+<%= t(".unfollow_text", url: reader_url(@owner)) %>

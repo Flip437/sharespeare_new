@@ -52,6 +52,10 @@ fr:
               lent_by_borrow: ne peut pas être modifié tant que le livre est prêté
               lent_without_borrow: « prêté » est réservé aux livres dont un emprunt a été accepté
           lent_cannot_be_destroyed: Ce livre est actuellement prêté, il ne peut pas être supprimé
+        follow:
+          attributes:
+            followed:
+              self: ne peut pas être vous-même
         user:
           attributes:
             avatar:

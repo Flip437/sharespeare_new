@@ -3,6 +3,7 @@
   <%= form_with url: books_path, method: :get, class: "mt-10 flex max-w-2xl items-center gap-2 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-stone-200 focus-within:ring-emerald-800", id: "book_search" do |form| %>
     <%= form.hidden_field :category, value: @filters[:category] if @filters[:category].present? %>
     <%= form.hidden_field :available, value: @filters[:available] if @filters[:available].present? %>
+    <%= form.hidden_field :following, value: @filters[:following] if @filters[:following].present? %>
     <%= form.label :q, t(".search"), class: "sr-only" %>
     <%= form.search_field :q, value: @filters[:q], placeholder: t(".search_placeholder"),
                           class: "min-w-0 flex-1 bg-transparent px-5 py-2 placeholder:text-stone-400 focus:outline-none" %>
@@ -22,15 +23,17 @@
 <% end %>
 
 <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-stone-200 pt-8">
-  <h2 class="text-2xl"><%= @filters.except(:available).any? ? t(".results", count: @book_copies.size) : t(".latest") %></h2>
-  <div class="flex items-center gap-6 text-sm">
-    <% available = @filters[:available] == "1" %>
-    <%= link_to books_path(available ? @filters.except(:available) : @filters.merge(available: "1")),
-                class: "flex items-center gap-2 text-stone-600 hover:text-stone-900", role: "switch", aria: { checked: available } do %>
-      <span class="relative inline-flex h-5 w-9 rounded-full p-0.5 transition <%= available ? 'bg-emerald-800' : 'bg-stone-300' %>">
-        <span class="size-4 rounded-full bg-white shadow-sm transition <%= 'translate-x-4' if available %>"></span>
-      </span>
-      <%= t(".available_only") %>
+  <h2 class="text-2xl"><%= @filters.except(:available, :following).any? ? t(".results", count: @book_copies.size) : t(".latest") %></h2>
+  <div class="flex flex-wrap items-center gap-6 text-sm">
+    <% { available: t(".available_only"), following: t(".following_only") }.each do |filter, label| %>
+      <% on = @filters[filter] == "1" %>
+      <%= link_to books_path(on ? @filters.except(filter) : @filters.merge(filter => "1")),
+                  class: "flex items-center gap-2 text-stone-600 hover:text-stone-900", role: "switch", aria: { checked: on } do %>
+        <span class="relative inline-flex h-5 w-9 rounded-full p-0.5 transition <%= on ? 'bg-emerald-800' : 'bg-stone-300' %>">
+          <span class="size-4 rounded-full bg-white shadow-sm transition <%= 'translate-x-4' if on %>"></span>
+        </span>
+        <%= label %>
+      <% end %>
     <% end %>
     <% if @filters.any? %>
       <%= link_to t(".reset"), books_path, class: "btn-link" %>

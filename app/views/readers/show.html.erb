@@ -10,10 +10,14 @@
   </div>
   <% if @reader == Current.user %>
     <%= link_to t(".edit"), edit_profile_path, class: "btn btn-neutral" %>
+  <% elsif Current.user.following?(@reader) %>
+    <%= button_to t(".unfollow"), reader_follow_path(@reader), method: :delete, class: "btn btn-neutral", title: t(".unfollow_hint") %>
+  <% else %>
+    <%= button_to t(".follow"), reader_follow_path(@reader), class: "btn btn-primary", title: t(".follow_hint", name: @reader.first_name) %>
   <% end %>
 </header>
 
-<div class="grid gap-12 lg:grid-cols-[1fr_16rem]">
+<div class="grid gap-12 lg:grid-cols-[1fr_14rem]">
   <div>
     <% if @reader.description.present? %>
       <p class="max-w-prose font-serif text-xl leading-relaxed whitespace-pre-line text-stone-700"><%= @reader.description %></p>
@@ -23,7 +27,7 @@
       </p>
     <% end %>
   </div>
-  <dl class="grid grid-cols-2 gap-4 self-start">
+  <dl class="grid grid-cols-3 gap-3 self-start lg:grid-cols-1">
     <div class="card p-5">
       <dt class="text-xs tracking-wider text-stone-500 uppercase"><%= t(".books_count") %></dt>
       <dd class="mt-1 font-serif text-3xl text-emerald-900"><%= @book_copies.size %></dd>
@@ -31,6 +35,10 @@
     <div class="card p-5">
       <dt class="text-xs tracking-wider text-stone-500 uppercase"><%= t(".lendings_count") %></dt>
       <dd class="mt-1 font-serif text-3xl text-emerald-900"><%= @lendings_count %></dd>
+    </div>
+    <div class="card p-5">
+      <dt class="text-xs tracking-wider text-stone-500 uppercase"><%= t(".followers_count") %></dt>
+      <dd class="mt-1 font-serif text-3xl text-emerald-900"><%= @reader.followers.count %></dd>
     </div>
   </dl>
 </div>

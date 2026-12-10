@@ -14,7 +14,9 @@ Rails.application.routes.draw do
   end
 
   # Page publique d'un lecteur et de ses livres
-  resources :readers, only: :show
+  resources :readers, only: :show do
+    resource :follow, only: %i[create destroy]
+  end
 
   # Gestion de ma bibliothèque
   namespace :my do

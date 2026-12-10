@@ -154,6 +154,7 @@ fr:
       at: chez %{name}
       all_categories: Toutes les catégories
       available_only: Disponibles uniquement
+      following_only: Lecteurs suivis
       reset: Effacer les filtres
       submit: Chercher
       empty: Aucun livre ne correspond à votre recherche.
@@ -245,6 +246,20 @@ fr:
       success: Vos identifiants ont été mis à jour.
       wrong_password: Le mot de passe actuel est incorrect.
       nothing_to_change: Rien à modifier, l'adresse e-mail et le mot de passe sont inchangés.
+  follows:
+    create:
+      success: Vous suivez %{name}. Vous recevrez un e-mail à chaque nouveau livre.
+    destroy:
+      success: Vous ne suivez plus %{name}.
+  follower_mailer:
+    new_book:
+      subject: "%{name} a ajouté « %{title} » à sa bibliothèque"
+      greeting: Bonjour %{name},
+      intro: "%{name}, que vous suivez, vient d'ajouter « %{title} » de %{author}."
+      cta: Voir le livre
+      unfollow_html: Vous recevez cet e-mail parce que vous suivez ce lecteur. %{link}
+      unfollow_link: Ne plus le suivre
+      unfollow_text: "Vous recevez cet e-mail parce que vous suivez ce lecteur. Pour ne plus le suivre : %{url}"
   readers:
     show:
       member_since: Membre depuis %{date}
@@ -253,6 +268,11 @@ fr:
       add_description: En ajouter une
       books_count: Livres partagés
       lendings_count: Prêts
+      followers_count: Abonnés
+      follow: Suivre
+      follow_hint: Recevoir un e-mail quand %{name} ajoute un livre
+      unfollow: Ne plus suivre
+      unfollow_hint: Ne plus recevoir d'e-mail pour ses nouveaux livres
       my_books: Mes livres
       books: Les livres de %{name}
       empty: Aucun livre partagé pour le moment.

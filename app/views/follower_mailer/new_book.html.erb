@@ -1,0 +1,7 @@
+<p><%= t(".greeting", name: @follower.first_name) %></p>
+<p><%= t(".intro", name: @owner.full_name, title: @book.title, author: @book.author) %></p>
+<% if @book.description.present? %>
+  <%= mail_quote(@book.description.truncate(300)) %>
+<% end %>
+<p style="margin:24px 0;"><%= mail_button t(".cta"), book_url(@book) %></p>
+<p style="color:#78716c;font-size:13px;"><%= t(".unfollow_html", link: link_to(t(".unfollow_link"), reader_url(@owner), style: "color:#78716c;")) %></p>

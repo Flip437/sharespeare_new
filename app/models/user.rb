@@ -8,6 +8,12 @@ class User < ApplicationRecord
   # Demandes reçues sur mes livres
   has_many :lendings, through: :book_copies, source: :borrows
 
+  # Lecteurs que je suis, et lecteurs qui me suivent
+  has_many :follows_given, class_name: "Follow", foreign_key: :follower_id, inverse_of: :follower, dependent: :destroy
+  has_many :followed_readers, through: :follows_given, source: :followed
+  has_many :follows_received, class_name: "Follow", foreign_key: :followed_id, inverse_of: :followed, dependent: :destroy
+  has_many :followers, through: :follows_received, source: :follower
+
   AVATAR_TYPES = %w[image/jpeg image/png image/webp].freeze
   AVATAR_MAX_SIZE = 5.megabytes
 
@@ -35,6 +41,8 @@ class User < ApplicationRecord
   def full_name
     "#{first_name} #{last_name}"
   end
+
+  def following?(user) = follows_given.exists?(followed: user)
 
   def initials = "#{first_name.first}#{last_name.first}".upcase
 
