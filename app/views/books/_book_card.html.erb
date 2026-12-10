@@ -4,10 +4,13 @@
     <div class="transition group-hover:-translate-y-1">
       <%= render "books/cover", book_copy:, size: "w-full" %>
     </div>
-    <% if book_copy.category.present? %>
-      <p class="mt-4 text-xs tracking-wider text-stone-500 uppercase"><%= book_copy.category %></p>
-    <% end %>
-    <h3 class="<%= book_copy.category.present? ? 'mt-1' : 'mt-4' %> text-lg leading-snug group-hover:text-emerald-900"><%= book_copy.title %></h3>
+    <p class="mt-4 flex items-center justify-between gap-2 text-xs tracking-wider text-stone-500 uppercase">
+      <span class="truncate"><%= book_copy.category %></span>
+      <% if book_copy.ratings_count.positive? %>
+        <span class="flex-none tracking-normal text-amber-600" title="<%= t("books.rating.average_title", count: book_copy.ratings_count) %>">★ <%= number_with_precision(book_copy.ratings_average, precision: 1) %></span>
+      <% end %>
+    </p>
+    <h3 class="mt-1 text-lg leading-snug group-hover:text-emerald-900"><%= book_copy.title %></h3>
     <p class="text-sm text-stone-600"><%= book_copy.author %></p>
     <p class="mt-2 flex items-center gap-2 text-xs text-stone-500">
       <span class="size-1.5 flex-none rounded-full <%= ApplicationHelper::STATUS_DOTS[book_copy.status] %>"></span>

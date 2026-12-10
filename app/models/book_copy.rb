@@ -2,6 +2,8 @@
 class BookCopy < ApplicationRecord
   belongs_to :owner, class_name: "User", inverse_of: :book_copies
   has_many :borrows, dependent: :destroy
+  has_many :bookmarks, dependent: :destroy
+  has_many :ratings, dependent: :destroy
 
   enum :status, {
     available: "available",           # disponible au prêt
@@ -63,6 +65,11 @@ class BookCopy < ApplicationRecord
     elsif lent?
       update!(status: :available)
     end
+  end
+
+  # Recalcule la moyenne et le nombre de notes (appelé après chaque note).
+  def refresh_ratings!
+    update_columns(ratings_count: ratings.count, ratings_average: ratings.average(:score)&.round(2))
   end
 
   private

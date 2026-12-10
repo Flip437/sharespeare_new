@@ -6,7 +6,12 @@ Rails.application.routes.draw do
   # Catalogue des livres des autres lecteurs, et demande d'emprunt depuis la fiche
   resources :books, only: %i[index show] do
     resources :borrows, only: :create
+    resource :bookmark, only: %i[create destroy]
+    resource :rating, only: %i[create destroy]
   end
+
+  # Livres mis de côté
+  resources :bookmarks, only: :index
 
   # Mon profil : informations publiques, puis e-mail et mot de passe
   resource :profile, only: %i[edit update] do

@@ -1,0 +1,12 @@
+<% content_for :title, t(".title") %>
+<% page_header t(".title"), t(".subtitle") %>
+
+<% if @book_copies.empty? %>
+  <div class="empty-state"><%= t(".empty") %></div>
+<% else %>
+  <ul class="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4" id="bookmarked_books">
+    <% @book_copies.each do |book_copy| %>
+      <%= render "books/book_card", book_copy: %>
+    <% end %>
+  </ul>
+<% end %>

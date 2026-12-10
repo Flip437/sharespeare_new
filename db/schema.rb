@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_161525) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_161645) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -53,8 +53,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_161525) do
     t.string "status", default: "available", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "ratings_count", default: 0, null: false
+    t.decimal "ratings_average", precision: 3, scale: 2
     t.index ["owner_id"], name: "index_book_copies_on_owner_id"
     t.index ["status"], name: "index_book_copies_on_status"
+  end
+
+  create_table "bookmarks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "book_copy_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_copy_id"], name: "index_bookmarks_on_book_copy_id"
+    t.index ["user_id", "book_copy_id"], name: "index_bookmarks_on_user_id_and_book_copy_id", unique: true
+    t.index ["user_id"], name: "index_bookmarks_on_user_id"
   end
 
   create_table "borrows", force: :cascade do |t|
@@ -84,6 +96,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_161525) do
     t.check_constraint "follower_id <> followed_id", name: "follows_not_self"
   end
 
+  create_table "ratings", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "book_copy_id", null: false
+    t.integer "score", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_copy_id"], name: "index_ratings_on_book_copy_id"
+    t.index ["user_id", "book_copy_id"], name: "index_ratings_on_user_id_and_book_copy_id", unique: true
+    t.index ["user_id"], name: "index_ratings_on_user_id"
+    t.check_constraint "score >= 1 AND score <= 5", name: "ratings_score_range"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
@@ -109,9 +133,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_161525) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "book_copies", "users", column: "owner_id"
+  add_foreign_key "bookmarks", "book_copies"
+  add_foreign_key "bookmarks", "users"
   add_foreign_key "borrows", "book_copies"
   add_foreign_key "borrows", "users", column: "borrower_id"
   add_foreign_key "follows", "users", column: "followed_id"
   add_foreign_key "follows", "users", column: "follower_id"
+  add_foreign_key "ratings", "book_copies"
+  add_foreign_key "ratings", "users"
   add_foreign_key "sessions", "users"
 end

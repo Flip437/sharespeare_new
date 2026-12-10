@@ -8,6 +8,10 @@ class User < ApplicationRecord
   # Demandes reçues sur mes livres
   has_many :lendings, through: :book_copies, source: :borrows
 
+  has_many :bookmarks, dependent: :destroy
+  has_many :bookmarked_books, through: :bookmarks, source: :book_copy
+  has_many :ratings, dependent: :destroy
+
   # Lecteurs que je suis, et lecteurs qui me suivent
   has_many :follows_given, class_name: "Follow", foreign_key: :follower_id, inverse_of: :follower, dependent: :destroy
   has_many :followed_readers, through: :follows_given, source: :followed
@@ -43,6 +47,8 @@ class User < ApplicationRecord
   end
 
   def following?(user) = follows_given.exists?(followed: user)
+  def bookmarked?(book_copy) = bookmarks.exists?(book_copy:)
+  def rating_for(book_copy) = ratings.find_by(book_copy:)
 
   def initials = "#{first_name.first}#{last_name.first}".upcase
 

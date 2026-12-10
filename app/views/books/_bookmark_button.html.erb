@@ -1,0 +1,11 @@
+<% if Current.user.bookmarked?(book_copy) %>
+  <%= button_to book_bookmark_path(book_copy), method: :delete, class: "btn btn-neutral", aria: { pressed: true } do %>
+    <svg class="size-4 text-emerald-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+    <%= t("books.bookmark.remove") %>
+  <% end %>
+<% else %>
+  <%= button_to book_bookmark_path(book_copy), class: "btn btn-neutral", aria: { pressed: false } do %>
+    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+    <%= t("books.bookmark.add") %>
+  <% end %>
+<% end %>

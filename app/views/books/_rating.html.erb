@@ -1,0 +1,28 @@
+<%# Moyenne des notes, et les 5 étoiles pour donner ou changer la sienne. %>
+<% mine = Current.user.rating_for(book_copy) %>
+<div class="flex flex-wrap items-center gap-4" id="rating">
+  <div class="text-sm text-stone-600">
+    <% if book_copy.ratings_count.positive? %>
+      <span class="font-serif text-2xl text-stone-900"><%= number_with_precision(book_copy.ratings_average, precision: 1) %></span>
+      <span class="text-amber-500">★</span>
+      <span><%= t("books.rating.count", count: book_copy.ratings_count) %></span>
+    <% else %>
+      <span class="italic"><%= t("books.rating.none") %></span>
+    <% end %>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <span class="text-sm text-stone-500"><%= mine ? t("books.rating.mine") : t("books.rating.rate") %></span>
+    <%# Ordre inversé : au survol d'une étoile, elle et celles de gauche s'allument. %>
+    <div class="flex flex-row-reverse justify-end [&>form:hover>button]:text-amber-400 [&>form:hover~form>button]:text-amber-400">
+      <% Rating::SCORES.reverse_each do |score| %>
+        <%= button_to "★", book_rating_path(book_copy, score:), method: :post, form: { class: "contents" },
+                      class: "cursor-pointer px-0.5 text-2xl leading-none #{mine && score <= mine.score ? 'text-amber-500' : 'text-stone-300'}",
+                      title: t("books.rating.star", count: score), aria: { label: t("books.rating.star", count: score), pressed: mine&.score == score } %>
+      <% end %>
+    </div>
+    <% if mine %>
+      <%= button_to t("books.rating.remove"), book_rating_path(book_copy), method: :delete, class: "btn-link cursor-pointer text-stone-500" %>
+    <% end %>
+  </div>
+</div>

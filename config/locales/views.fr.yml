@@ -48,6 +48,7 @@ fr:
     navigation:
       browse: Parcourir
       my_books: Mes livres
+      bookmarks: Mis de côté
       borrows: Emprunts
       pending_requests:
         one: Une demande en attente
@@ -158,6 +159,23 @@ fr:
       reset: Effacer les filtres
       submit: Chercher
       empty: Aucun livre ne correspond à votre recherche.
+    rating:
+      none: Pas encore noté
+      count:
+        one: "(une note)"
+        other: "(%{count} notes)"
+      average_title:
+        one: Moyenne d'une note
+        other: Moyenne de %{count} notes
+      rate: "Votre note :"
+      mine: "Votre note :"
+      star:
+        one: Une étoile
+        other: "%{count} étoiles"
+      remove: Retirer
+    bookmark:
+      add: Mettre de côté
+      remove: Mis de côté
     activity:
       title: Vos demandes
       pending_intro:
@@ -246,6 +264,22 @@ fr:
       success: Vos identifiants ont été mis à jour.
       wrong_password: Le mot de passe actuel est incorrect.
       nothing_to_change: Rien à modifier, l'adresse e-mail et le mot de passe sont inchangés.
+  bookmarks:
+    index:
+      title: Mis de côté
+      subtitle: Les livres que vous avez gardés pour plus tard.
+      empty: Aucun livre mis de côté. Utilisez « Mettre de côté » sur la fiche d'un livre.
+    create:
+      success: « %{title} » est mis de côté.
+    destroy:
+      success: « %{title} » n'est plus mis de côté.
+  ratings:
+    create:
+      success:
+        one: Vous avez donné une étoile.
+        other: Vous avez donné %{count} étoiles.
+    destroy:
+      success: Votre note a été retirée.
   follows:
     create:
       success: Vous suivez %{name}. Vous recevrez un e-mail à chaque nouveau livre.
