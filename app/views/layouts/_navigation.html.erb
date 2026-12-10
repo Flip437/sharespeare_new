@@ -24,6 +24,9 @@
           <p class="px-3 py-2 text-stone-500"><%= Current.user.full_name %></p>
           <%= link_to t(".my_profile"), reader_path(Current.user), class: "block rounded-lg px-3 py-2 hover:bg-stone-100" %>
           <%= link_to t(".settings"), edit_profile_path, class: "block rounded-lg px-3 py-2 hover:bg-stone-100" %>
+          <% if Current.user.admin? %>
+            <%= link_to t(".admin"), admin_root_path, class: "block rounded-lg px-3 py-2 text-amber-800 hover:bg-amber-50" %>
+          <% end %>
           <hr class="my-2 border-stone-200">
           <div class="md:hidden">
             <%= link_to t(".browse"), books_path, class: "block rounded-lg px-3 py-2 hover:bg-stone-100" %>

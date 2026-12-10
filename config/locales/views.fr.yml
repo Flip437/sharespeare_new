@@ -58,6 +58,7 @@ fr:
       account_menu: Menu du compte
       my_profile: Mon profil
       settings: Modifier mon profil
+      admin: Administration
       sign_in: Se connecter
       sign_up: Créer un compte
   sessions:
@@ -264,6 +265,70 @@ fr:
       success: Vos identifiants ont été mis à jour.
       wrong_password: Le mot de passe actuel est incorrect.
       nothing_to_change: Rien à modifier, l'adresse e-mail et le mot de passe sont inchangés.
+  admin:
+    name: Administration
+    tabs:
+      dashboard: Tableau de bord
+      users: Lecteurs
+      book_copies: Livres
+      borrows: Emprunts
+    search: Chercher
+    all_statuses: Tous les statuts
+    created_at: Inscription
+    added_at: Ajouté le
+    dates: Dates
+    dashboard:
+      show:
+        title: Tableau de bord
+        latest_users: Derniers inscrits
+        latest_borrows: Derniers emprunts
+        stats:
+          users: Lecteurs
+          new_users:
+            one: "+%{count} cette semaine"
+            other: "+%{count} cette semaine"
+          books: Livres au catalogue
+          new_books:
+            one: "+%{count} cette semaine"
+            other: "+%{count} cette semaine"
+          active_borrows: Prêts en cours
+          pending_borrows: Demandes en attente
+          overdue_borrows:
+            one: "%{count} prêt en retard"
+            other: "%{count} prêts en retard"
+    users:
+      index:
+        title: Lecteurs
+        search_placeholder: Nom, e-mail ou ville
+        books: Livres
+      show:
+        member_since: Inscrit le %{date}
+        public_page: Page publique
+        grant_admin: Rendre admin
+        revoke_admin: Retirer les droits admin
+        confirm_toggle_admin: Changer les droits d'administration de ce compte ?
+        books:
+          one: Un livre
+          other: "%{count} livres"
+        borrows:
+          one: Un emprunt demandé
+          other: "%{count} emprunts demandés"
+      toggle_admin:
+        self: Vous ne pouvez pas changer vos propres droits.
+        granted: "%{name} est maintenant administrateur."
+        revoked: "%{name} n'est plus administrateur."
+    book_copies:
+      index:
+        title: Livres
+        search_placeholder: Titre, auteur ou ISBN
+        destroy: Retirer
+        confirm_destroy: Retirer « %{title} » (livre de %{owner}) du catalogue ? Ses demandes d'emprunt seront supprimées.
+      destroy:
+        success: « %{title} » a été retiré du catalogue.
+    borrows:
+      index:
+        title: Emprunts
+        overdue: En retard
   bookmarks:
     index:
       title: Mis de côté

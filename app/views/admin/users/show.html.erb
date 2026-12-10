@@ -1,0 +1,52 @@
+<%= render "admin/header", title: @user.full_name %>
+
+<div class="grid gap-10 lg:grid-cols-[18rem_1fr]">
+  <aside class="card card-body h-fit space-y-4 text-sm">
+    <div class="flex items-center gap-4">
+      <%= avatar(@user, size: "size-14 text-lg", variant: :large) %>
+      <div class="min-w-0">
+        <p class="truncate font-medium"><%= @user.email_address %></p>
+        <p class="text-stone-500"><%= [ @user.zip_code, @user.city ].compact_blank.join(" ") %></p>
+      </div>
+    </div>
+    <p class="text-stone-500"><%= t(".member_since", date: l(@user.created_at.to_date, format: :long)) %></p>
+    <% if @user.description.present? %>
+      <p class="whitespace-pre-line text-stone-700"><%= @user.description %></p>
+    <% end %>
+    <div class="flex flex-wrap gap-2 border-t border-stone-200 pt-4">
+      <%= link_to t(".public_page"), reader_path(@user), class: "btn btn-neutral" %>
+      <% unless @user == Current.user %>
+        <%= button_to @user.admin? ? t(".revoke_admin") : t(".grant_admin"), toggle_admin_admin_user_path(@user), method: :patch,
+                      class: "btn btn-neutral", form: { data: { turbo_confirm: t(".confirm_toggle_admin") } } %>
+      <% end %>
+    </div>
+  </aside>
+
+  <div class="space-y-10">
+    <section>
+      <h2 class="mb-4 text-2xl"><%= t(".books", count: @book_copies.size) %></h2>
+      <%= render "admin/table", headers: [ BookCopy.human_attribute_name(:title), BookCopy.human_attribute_name(:status), t("admin.added_at") ] do %>
+        <% @book_copies.each do |book_copy| %>
+          <tr>
+            <td><%= link_to book_copy.title, book_path(book_copy), class: "font-medium hover:text-emerald-800" %> <span class="text-stone-500">· <%= book_copy.author %></span></td>
+            <td><%= status_badge(book_copy) %></td>
+            <td class="whitespace-nowrap text-stone-500"><%= l(book_copy.created_at.to_date, format: :long) %></td>
+          </tr>
+        <% end %>
+      <% end %>
+    </section>
+    <section>
+      <h2 class="mb-4 text-2xl"><%= t(".borrows", count: @borrows.size) %></h2>
+      <%= render "admin/table", headers: [ Borrow.human_attribute_name(:book_copy), BookCopy.human_attribute_name(:owner), t("admin.dates"), Borrow.human_attribute_name(:status) ] do %>
+        <% @borrows.each do |borrow| %>
+          <tr>
+            <td class="font-medium"><%= borrow.book_copy.title %></td>
+            <td class="text-stone-500"><%= borrow.lender.full_name %></td>
+            <td class="whitespace-nowrap text-stone-500"><%= l(borrow.start_date, format: :short) %> → <%= l(borrow.end_date, format: :short) %></td>
+            <td><%= status_badge(borrow) %></td>
+          </tr>
+        <% end %>
+      <% end %>
+    </section>
+  </div>
+</div>

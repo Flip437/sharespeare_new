@@ -1,0 +1,7 @@
+<%= form_with url:, method: :get, class: "mb-6 flex flex-wrap items-end gap-3" do |form| %>
+  <%= form.search_field :q, value: params[:q], placeholder:, class: "form-control max-w-sm", aria: { label: placeholder } %>
+  <% if local_assigns[:statuses] %>
+    <%= form.select :status, statuses, { include_blank: t("admin.all_statuses"), selected: params[:status] }, class: "form-control max-w-52" %>
+  <% end %>
+  <%= form.submit t("admin.search"), name: nil, class: "btn btn-neutral" %>
+<% end %>

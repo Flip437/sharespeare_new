@@ -1,0 +1,20 @@
+<%= render "admin/header", title: t(".title") %>
+<%= render "admin/search", url: admin_book_copies_path, placeholder: t(".search_placeholder"),
+           statuses: BookCopy.statuses.keys.map { [ BookCopy.human_attribute_name("status.#{it}"), it ] } %>
+
+<%= render "admin/table", headers: [ BookCopy.human_attribute_name(:title), BookCopy.human_attribute_name(:owner), BookCopy.human_attribute_name(:status), t("admin.added_at"), "" ] do %>
+  <% @book_copies.each do |book_copy| %>
+    <tr id="<%= dom_id(book_copy) %>">
+      <td><%= link_to book_copy.title, book_path(book_copy), class: "font-medium hover:text-emerald-800" %> <span class="text-stone-500">· <%= book_copy.author %></span></td>
+      <td><%= link_to book_copy.owner.full_name, admin_user_path(book_copy.owner), class: "text-stone-600 hover:text-emerald-800" %></td>
+      <td><%= status_badge(book_copy) %></td>
+      <td class="whitespace-nowrap text-stone-500"><%= l(book_copy.created_at.to_date, format: :long) %></td>
+      <td class="text-right">
+        <% unless book_copy.lent? %>
+          <%= button_to t("admin.book_copies.index.destroy"), admin_book_copy_path(book_copy), method: :delete, class: "btn btn-danger py-1",
+                        form: { data: { turbo_confirm: t("admin.book_copies.index.confirm_destroy", title: book_copy.title, owner: book_copy.owner.full_name) } } %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+<% end %>

@@ -40,6 +40,16 @@ Rails.application.routes.draw do
     end
   end
 
+  # Back-office (comptes admin uniquement)
+  namespace :admin do
+    root "dashboard#show"
+    resources :users, only: %i[index show] do
+      patch :toggle_admin, on: :member
+    end
+    resources :book_copies, path: "books", only: %i[index destroy]
+    resources :borrows, only: :index
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Page d'accueil publique ; les lecteurs connectés vont au catalogue.

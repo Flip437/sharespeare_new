@@ -1,0 +1,20 @@
+<%= render "admin/header", title: t(".title") %>
+<%= render "admin/search", url: admin_users_path, placeholder: t(".search_placeholder") %>
+
+<%= render "admin/table", headers: [ User.human_attribute_name(:last_name), User.human_attribute_name(:email_address), User.human_attribute_name(:city), t(".books"), t("admin.created_at") ] do %>
+  <% @users.each do |user| %>
+    <tr id="<%= dom_id(user) %>">
+      <td>
+        <div class="flex items-center gap-3">
+          <%= avatar(user, size: "size-8 text-xs") %>
+          <%= link_to user.full_name, admin_user_path(user), class: "font-medium hover:text-emerald-800" %>
+          <% if user.admin? %><span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">admin</span><% end %>
+        </div>
+      </td>
+      <td class="text-stone-600"><%= user.email_address %></td>
+      <td class="text-stone-500"><%= [ user.zip_code, user.city ].compact_blank.join(" ") %></td>
+      <td class="text-stone-500 tabular-nums"><%= user.book_copies.size %></td>
+      <td class="whitespace-nowrap text-stone-500"><%= l(user.created_at.to_date, format: :long) %></td>
+    </tr>
+  <% end %>
+<% end %>

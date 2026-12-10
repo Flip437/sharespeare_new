@@ -1,0 +1,41 @@
+<%= render "admin/header", title: t(".title") %>
+
+<dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <% [ [ :users, :new_users, admin_users_path ], [ :books, :new_books, admin_book_copies_path ],
+       [ :active_borrows, nil, admin_borrows_path(status: :accepted) ], [ :pending_borrows, :overdue_borrows, admin_borrows_path(status: :pending) ] ].each do |main, extra, path| %>
+    <%= link_to path, class: "card block p-6 hover:ring-stone-400" do %>
+      <dt class="text-sm text-stone-500"><%= t(".stats.#{main}") %></dt>
+      <dd class="mt-1 font-serif text-4xl text-emerald-900"><%= @stats[main] %></dd>
+      <% if extra %>
+        <dd class="mt-1 text-xs <%= extra == :overdue_borrows && @stats[extra].positive? ? 'text-red-700' : 'text-stone-500' %>"><%= t(".stats.#{extra}", count: @stats[extra]) %></dd>
+      <% end %>
+    <% end %>
+  <% end %>
+</dl>
+
+<div class="mt-12 grid gap-10 lg:grid-cols-2">
+  <section>
+    <h2 class="mb-4 text-2xl"><%= t(".latest_users") %></h2>
+    <%= render "admin/table", headers: [ User.human_attribute_name(:last_name), User.human_attribute_name(:city), t("admin.created_at") ] do %>
+      <% @latest_users.each do |user| %>
+        <tr>
+          <td><%= link_to user.full_name, admin_user_path(user), class: "font-medium hover:text-emerald-800" %></td>
+          <td class="text-stone-500"><%= user.city %></td>
+          <td class="whitespace-nowrap text-stone-500"><%= l(user.created_at.to_date, format: :long) %></td>
+        </tr>
+      <% end %>
+    <% end %>
+  </section>
+  <section>
+    <h2 class="mb-4 text-2xl"><%= t(".latest_borrows") %></h2>
+    <%= render "admin/table", headers: [ Borrow.model_name.human, Borrow.human_attribute_name(:borrower), Borrow.human_attribute_name(:status) ] do %>
+      <% @latest_borrows.each do |borrow| %>
+        <tr>
+          <td class="font-medium"><%= borrow.book_copy.title %></td>
+          <td class="text-stone-500"><%= borrow.borrower.full_name %></td>
+          <td><%= status_badge(borrow) %></td>
+        </tr>
+      <% end %>
+    <% end %>
+  </section>
+</div>

@@ -1,0 +1,21 @@
+<%= render "admin/header", title: t(".title") %>
+
+<nav class="mb-6 flex flex-wrap gap-2">
+  <%= link_to t("admin.all_statuses"), admin_borrows_path, class: "chip", aria: { current: @status.nil? } %>
+  <% (Borrow.statuses.keys + [ "overdue" ]).each do |status| %>
+    <%= link_to status == "overdue" ? t(".overdue") : Borrow.human_attribute_name("status.#{status}"), admin_borrows_path(status:),
+                class: "chip", aria: { current: @status == status } %>
+  <% end %>
+</nav>
+
+<%= render "admin/table", headers: [ Borrow.human_attribute_name(:book_copy), BookCopy.human_attribute_name(:owner), Borrow.human_attribute_name(:borrower), t("admin.dates"), Borrow.human_attribute_name(:status) ] do %>
+  <% @borrows.each do |borrow| %>
+    <tr id="<%= dom_id(borrow) %>">
+      <td class="font-medium"><%= borrow.book_copy.title %></td>
+      <td><%= link_to borrow.lender.full_name, admin_user_path(borrow.lender), class: "text-stone-600 hover:text-emerald-800" %></td>
+      <td><%= link_to borrow.borrower.full_name, admin_user_path(borrow.borrower), class: "text-stone-600 hover:text-emerald-800" %></td>
+      <td class="whitespace-nowrap <%= borrow.overdue? ? 'font-medium text-red-700' : 'text-stone-500' %>"><%= l(borrow.start_date, format: :short) %> → <%= l(borrow.end_date, format: :short) %></td>
+      <td><%= status_badge(borrow) %></td>
+    </tr>
+  <% end %>
+<% end %>
