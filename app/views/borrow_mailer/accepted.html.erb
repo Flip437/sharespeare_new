@@ -1,0 +1,4 @@
+<p><%= t(".greeting", name: @borrower.first_name) %></p>
+<p><%= t(".intro", lender: @lender.full_name, title: @book.title, from: mail_date(@borrow.start_date), to: mail_date(@borrow.end_date)) %></p>
+<p><%= t(".next_step", name: @lender.first_name) %></p>
+<p style="margin:24px 0;"><%= mail_button t(".cta"), borrows_url(tab: :sent) %></p>

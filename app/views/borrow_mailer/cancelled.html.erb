@@ -1,0 +1,3 @@
+<p><%= t(".greeting", name: @recipient.first_name) %></p>
+<p><%= t(@canceller == @borrower ? ".by_borrower" : ".by_lender", name: @canceller.full_name, title: @book.title) %></p>
+<p style="margin:24px 0;"><%= mail_button t(".cta"), borrows_url(tab: @recipient == @lender ? :received : :sent) %></p>

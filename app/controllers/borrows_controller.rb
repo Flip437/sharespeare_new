@@ -21,6 +21,7 @@ class BorrowsController < ApplicationController
     @book_copy = BookCopy.listed.find(params[:book_id])
     @borrow = @book_copy.borrows.new(borrow_params.merge(borrower: Current.user))
     if @borrow.save
+      BorrowMailer.with(borrow: @borrow).request_received.deliver_later
       redirect_to borrows_path(tab: :sent), notice: t(".success", title: @book_copy.title)
     else
       @my_active_borrow = nil
@@ -45,13 +46,23 @@ class BorrowsController < ApplicationController
 
   private
 
+  # E-mail envoyé après chaque transition (aucun quand le livre est rendu).
+  NOTIFICATIONS = { accept!: :accepted, decline!: :declined, cancel!: :cancelled }.freeze
+
   def transition(scope, event, tab:)
     borrow = scope.find(params[:id])
     borrow.public_send(event)
+    notify(borrow, event)
     redirect_to borrows_path(tab:), notice: t("borrows.transitions.#{event.to_s.delete('!')}", title: borrow.book_copy.title),
                                     status: :see_other
   rescue ActiveRecord::RecordInvalid => e
     redirect_to borrows_path(tab:), alert: e.record.errors.full_messages.to_sentence, status: :see_other
+  end
+
+  def notify(borrow, event)
+    email = NOTIFICATIONS[event] or return
+
+    BorrowMailer.with(borrow:, cancelled_by: Current.user).public_send(email).deliver_later
   end
 
   def borrow_params

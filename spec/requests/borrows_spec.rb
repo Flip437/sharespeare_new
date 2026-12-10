@@ -15,6 +15,11 @@ RSpec.describe "Emprunts", type: :request do
       expect(response).to redirect_to(borrows_path(tab: :sent))
     end
 
+    it "prévient le propriétaire par e-mail" do
+      expect { post book_borrows_path(book), params: { borrow: dates } }
+        .to have_enqueued_mail(BorrowMailer, :request_received)
+    end
+
     it "réaffiche la fiche avec les erreurs" do
       post book_borrows_path(book), params: { borrow: dates.merge(start_date: Date.yesterday) }
       expect(response).to have_http_status(:unprocessable_entity)
@@ -46,6 +51,27 @@ RSpec.describe "Emprunts", type: :request do
 
   describe "cycle de vie" do
     let!(:borrow) { create(:borrow, book_copy: book, borrower:) }
+
+    it "prévient l'emprunteur de l'acceptation, du refus, mais pas du retour" do
+      sign_in(owner)
+      expect { patch accept_borrow_path(borrow) }.to have_enqueued_mail(BorrowMailer, :accepted)
+      expect { patch finish_borrow_path(borrow) }.not_to have_enqueued_mail
+
+      other = create(:borrow, book_copy: create(:book_copy, owner:), borrower:)
+      expect { patch decline_borrow_path(other) }.to have_enqueued_mail(BorrowMailer, :declined)
+    end
+
+    it "prévient l'autre partie d'une annulation" do
+      sign_in(borrower)
+      expect { patch cancel_borrow_path(borrow) }
+        .to have_enqueued_mail(BorrowMailer, :cancelled).with(params: { borrow:, cancelled_by: borrower }, args: [])
+    end
+
+    it "n'envoie rien quand la transition échoue" do
+      borrow.decline!
+      sign_in(owner)
+      expect { patch accept_borrow_path(borrow) }.not_to have_enqueued_mail
+    end
 
     it "le propriétaire accepte puis marque le livre rendu" do
       sign_in(owner)

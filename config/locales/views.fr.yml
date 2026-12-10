@@ -47,6 +47,39 @@ fr:
     update:
       success: Votre mot de passe a été modifié, vous pouvez vous connecter.
       mismatch: Les deux mots de passe ne correspondent pas.
+  mailer:
+    footer: Sharespeare — les livres se prêtent entre voisins.
+  borrow_mailer:
+    request_received:
+      subject: "%{name} aimerait emprunter « %{title} »"
+      greeting: Bonjour %{name},
+      intro: "%{borrower} aimerait emprunter « %{title} » du %{from} au %{to}."
+      cta: Répondre à la demande
+      reply_hint: Pour poser une question à %{name}, répondez simplement à cet e-mail.
+    accepted:
+      subject: "Bonne nouvelle : %{name} vous prête « %{title} »"
+      greeting: Bonjour %{name},
+      intro: "%{lender} a accepté de vous prêter « %{title} » du %{from} au %{to}."
+      next_step: Répondez à cet e-mail pour convenir avec %{name} d'un moment pour récupérer le livre.
+      cta: Voir mes demandes
+    declined:
+      subject: "Votre demande pour « %{title} » n'a pas été acceptée"
+      greeting: Bonjour %{name},
+      intro: "%{lender} ne peut pas vous prêter « %{title} » pour le moment."
+      encouragement: D'autres lecteurs près de chez vous ont peut-être ce livre, ou un autre qui vous plaira.
+      cta: Parcourir les livres
+    cancelled:
+      subject: "Emprunt de « %{title} » annulé"
+      greeting: Bonjour %{name},
+      by_borrower: "%{name} a annulé sa demande d'emprunt pour « %{title} »."
+      by_lender: "%{name} a annulé le prêt de « %{title} »."
+      cta: Voir mes emprunts
+    return_reminder:
+      subject: "Rappel : « %{title} » est à rendre demain"
+      greeting: Bonjour %{name},
+      intro: "Petit rappel : « %{title} », prêté par %{lender}, est à rendre le %{date}."
+      reply_hint: Besoin de plus de temps ? Répondez à cet e-mail pour en parler avec %{name}.
+      cta: Voir mes emprunts
   passwords_mailer:
     reset:
       subject: Réinitialisation de votre mot de passe Sharespeare

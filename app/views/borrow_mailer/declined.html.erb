@@ -1,0 +1,4 @@
+<p><%= t(".greeting", name: @borrower.first_name) %></p>
+<p><%= t(".intro", lender: @lender.first_name, title: @book.title) %></p>
+<p><%= t(".encouragement") %></p>
+<p style="margin:24px 0;"><%= mail_button t(".cta"), books_url %></p>

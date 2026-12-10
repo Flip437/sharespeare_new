@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_112127) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -38,6 +38,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.string "status", default: "pending", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "return_reminder_sent_at"
     t.index ["book_copy_id"], name: "index_borrows_on_book_copy_id"
     t.index ["book_copy_id"], name: "index_borrows_one_accepted_per_book_copy", unique: true, where: "((status)::text = 'accepted'::text)"
     t.index ["borrower_id"], name: "index_borrows_on_borrower_id"

@@ -1,0 +1,5 @@
+<%= t(".greeting", name: @recipient.first_name) %>
+
+<%= t(@canceller == @borrower ? ".by_borrower" : ".by_lender", name: @canceller.full_name, title: @book.title) %>
+
+<%= t(".cta") %> : <%= borrows_url(tab: @recipient == @lender ? :received : :sent) %>

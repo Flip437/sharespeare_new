@@ -1,0 +1,7 @@
+<%= t(".greeting", name: @borrower.first_name) %>
+
+<%= t(".intro", title: @book.title, lender: @lender.full_name, date: mail_date(@borrow.end_date)) %>
+
+<%= t(".reply_hint", name: @lender.first_name) %>
+
+<%= t(".cta") %> : <%= borrows_url(tab: :sent) %>

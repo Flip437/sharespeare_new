@@ -1,0 +1,5 @@
+<p><%= t(".greeting", name: @lender.first_name) %></p>
+<p><%= t(".intro", borrower: @borrower.full_name, title: @book.title, from: mail_date(@borrow.start_date), to: mail_date(@borrow.end_date)) %></p>
+<%= mail_quote(@borrow.message) if @borrow.message.present? %>
+<p style="margin:24px 0;"><%= mail_button t(".cta"), borrows_url(tab: :received) %></p>
+<p style="color:#888;font-size:13px;"><%= t(".reply_hint", name: @borrower.first_name) %></p>
