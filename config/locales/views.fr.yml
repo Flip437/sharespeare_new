@@ -8,6 +8,40 @@ fr:
       title:
         one: "Une erreur empêche l'enregistrement :"
         other: "%{count} erreurs empêchent l'enregistrement :"
+  home:
+    show:
+      title: Les livres se prêtent entre voisins
+      eyebrow: Bibliothèque de quartier
+      hero_html: Vos livres dorment sur une étagère. <em class="text-emerald-800">Vos voisins aimeraient les lire.</em>
+      intro: Sharespeare relie les bibliothèques d'un même quartier. Partagez les livres que vous avez lus, empruntez ceux des autres, et rencontrez les lecteurs d'à côté.
+      sign_up: Créer mon compte
+      sign_in: J'ai déjà un compte
+      stats:
+        books:
+          one: livre partagé
+          other: livres partagés
+        readers:
+          one: lecteur
+          other: lecteurs
+        lendings:
+          one: prêt entre voisins
+          other: prêts entre voisins
+      how:
+        title: Comment ça marche
+        add:
+          title: Ajoutez vos livres
+          text: Scannez l'ISBN au dos du livre, la fiche se remplit toute seule.
+        borrow:
+          title: Empruntez près de chez vous
+          text: Cherchez par titre ou par code postal, et demandez un livre pour quelques semaines.
+        return:
+          title: Rendez, recommencez
+          text: Un e-mail vous rappelle la date de retour la veille. Le livre repart vers un autre lecteur.
+      values:
+        title: Gratuit, local, sans algorithme.
+        free: Aucun abonnement, aucune publicité, aucun frais.
+        local: Des livres à quelques rues, remis en main propre.
+        human: Pas de recommandations calculées, seulement les étagères de vos voisins.
   layouts:
     footer:
       tagline: Les livres se prêtent entre voisins.

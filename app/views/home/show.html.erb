@@ -1,0 +1,62 @@
+<% content_for :title, t(".title") %>
+
+<section class="grid items-center gap-16 pt-16 pb-20 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
+  <div>
+    <p class="text-sm font-medium tracking-widest text-emerald-800 uppercase"><%= t(".eyebrow") %></p>
+    <h1 class="mt-4 text-5xl leading-tight xl:text-6xl"><%= t(".hero_html") %></h1>
+    <p class="mt-6 max-w-xl text-lg text-stone-600"><%= t(".intro") %></p>
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <%= link_to t(".sign_up"), new_registration_path, class: "btn btn-primary px-7 py-3 text-base" %>
+      <%= link_to t(".sign_in"), new_session_path, class: "btn btn-neutral px-7 py-3 text-base" %>
+    </div>
+  </div>
+
+  <%# Une petite pile de couvertures, tirées des derniers livres partagés. %>
+  <div class="relative mx-auto h-80 w-full max-w-md sm:h-96" aria-hidden="true">
+    <% placements = [ "left-0 top-10 -rotate-6", "left-1/2 top-0 -translate-x-1/2 rotate-2 z-10", "right-0 top-12 rotate-6",
+                      "left-8 top-44 rotate-3", "right-8 top-48 -rotate-3 z-10" ] %>
+    <% placements.each_with_index do |placement, index| %>
+      <% if (cover = @covers[index]) %>
+        <%= image_tag cover, alt: "", class: "absolute #{placement} aspect-[2/3] w-32 rounded-sm object-cover shadow-[6px_12px_24px_-6px_rgb(0_0_0/0.35)] sm:w-36" %>
+      <% else %>
+        <div class="absolute <%= placement %> aspect-[2/3] w-32 rounded-sm shadow-[6px_12px_24px_-6px_rgb(0_0_0/0.35)] sm:w-36 <%= %w[bg-emerald-900 bg-amber-300 bg-stone-800 bg-emerald-700 bg-stone-300][index] %>"></div>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+<dl class="grid gap-px overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200 sm:grid-cols-3">
+  <% @stats.each do |key, value| %>
+    <div class="bg-white px-8 py-6">
+      <dt class="text-sm text-stone-500"><%= t(".stats.#{key}", count: value) %></dt>
+      <dd class="mt-1 font-serif text-4xl text-emerald-900"><%= number_with_delimiter(value) %></dd>
+    </div>
+  <% end %>
+</dl>
+
+<section class="py-24">
+  <h2 class="text-3xl sm:text-4xl"><%= t(".how.title") %></h2>
+  <ol class="mt-12 grid gap-10 sm:grid-cols-3">
+    <% %w[add borrow return].each_with_index do |step, index| %>
+      <li>
+        <span class="font-serif text-5xl text-amber-400 italic"><%= index + 1 %></span>
+        <h3 class="mt-4 text-xl"><%= t(".how.#{step}.title") %></h3>
+        <p class="mt-2 text-stone-600"><%= t(".how.#{step}.text") %></p>
+      </li>
+    <% end %>
+  </ol>
+</section>
+
+<section class="grid gap-8 rounded-3xl bg-emerald-950 p-8 text-emerald-50 sm:p-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+  <div>
+    <h2 class="text-3xl text-emerald-50 sm:text-4xl"><%= t(".values.title") %></h2>
+    <ul class="mt-6 space-y-3 text-emerald-100/90">
+      <% %w[free local human].each do |value| %>
+        <li class="flex gap-3"><span class="text-amber-300">✦</span><%= t(".values.#{value}") %></li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="lg:text-right">
+    <%= link_to t(".sign_up"), new_registration_path, class: "btn btn-accent px-7 py-3 text-base" %>
+  </div>
+</section>

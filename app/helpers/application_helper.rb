@@ -1,8 +1,7 @@
 module ApplicationHelper
   def nav_link(name = nil, path = nil, &block)
     path, name = name, capture(&block) if block
-    base = path.to_s.split("?").first
-    active = current_page?(base) || (base == books_path && current_page?(root_path))
+    active = current_page?(path.to_s.split("?").first)
     link_to name, path, class: "nav-link", aria: { current: (active ? "page" : nil) }
   end
 

@@ -7,7 +7,7 @@ RSpec.describe "Inscription et connexion", type: :request do
   end
 
   it "redirige un visiteur non connecté vers la connexion" do
-    get root_path
+    get books_path
     expect(response).to redirect_to(new_session_path)
   end
 
@@ -19,7 +19,7 @@ RSpec.describe "Inscription et connexion", type: :request do
 
   it "crée le compte et connecte l'utilisateur" do
     expect { post registration_path, params: }.to change(User, :count).by(1)
-    expect(response).to redirect_to(root_path)
+    expect(response).to redirect_to(books_path)
     follow_redirect!
     expect(response.body).to include("Bienvenue sur Sharespeare")
   end
@@ -33,7 +33,7 @@ RSpec.describe "Inscription et connexion", type: :request do
   it "permet de se connecter avec un compte existant" do
     create(:user, email_address: "camille@example.com", password: "motdepasse123")
     post session_path, params: { email_address: "camille@example.com", password: "motdepasse123" }
-    expect(response).to redirect_to(root_url)
+    expect(response).to redirect_to(books_url)
   end
 end
 
@@ -56,5 +56,21 @@ RSpec.describe "Pages d'authentification", type: :request do
     mail = PasswordsMailer.reset(user)
     expect(mail.subject).to eq "Réinitialisation de votre mot de passe Sharespeare"
     expect(mail.text_part.body.to_s).to include("Bonjour Camille")
+  end
+end
+
+RSpec.describe "Page d'accueil", type: :request do
+  it "présente Sharespeare aux visiteurs" do
+    create(:book_copy)
+    get root_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Vos voisins aimeraient les lire", new_registration_path, "Comment ça marche")
+  end
+
+  it "envoie les lecteurs connectés vers le catalogue" do
+    user = create(:user)
+    sign_in(user)
+    get root_path
+    expect(response).to redirect_to(books_path)
   end
 end
