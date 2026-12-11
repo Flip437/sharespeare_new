@@ -35,6 +35,9 @@
 
     <footer class="border-t border-stone-200 py-8 text-center font-serif text-stone-500 italic">
       <%= t("layouts.footer.tagline") %>
+      <p class="mt-2 font-sans text-sm not-italic"><%= link_to t("layouts.footer.cookies"), cookie_consent_path, class: "hover:text-stone-800" %></p>
     </footer>
+
+    <%= render "layouts/cookie_banner" if cookie_consent.nil? && !current_page?(cookie_consent_path) %>
   </body>
 </html>

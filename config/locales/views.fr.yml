@@ -42,13 +42,40 @@ fr:
           title: Rendez, recommencez
           text: Un e-mail vous rappelle la date de retour la veille. Le livre repart vers un autre lecteur.
       values:
-        title: Gratuit, local, sans algorithme.
-        free: Aucun abonnement, aucun frais.
+        title: Gratuit, local, entre lecteurs.
+        free: Prêter et emprunter ne coûte rien, sans abonnement.
         local: Des livres à quelques rues, remis en main propre.
-        human: Pas de recommandations calculées, seulement les étagères de vos voisins.
+        human: Ce que vous trouvez ici, ce sont les étagères de vos voisins, pas les choix d'un algorithme.
+  cookie_consents:
+    show:
+      title: Cookies
+      intro: Un cookie est un petit fichier déposé par le site dans votre navigateur. Voici ceux que Sharespeare utilise, et ce que vous pouvez refuser.
+      essential:
+        title: Indispensables, toujours actifs
+        text: Ils vous gardent connecté, protègent les formulaires contre les attaques (jeton CSRF) et retiennent votre choix sur les cookies. Sans eux, le site ne fonctionne pas, ils ne demandent donc pas d'accord.
+      ads:
+        title: Publicité, avec votre accord
+        text: Ils permettent à nos partenaires d'afficher des publicités et de mesurer leur efficacité. Ils ne sont déposés que si vous les acceptez, et vous pouvez changer d'avis à tout moment.
+      current:
+        accepted: Vous avez accepté les cookies publicitaires.
+        refused: Vous avez refusé les cookies publicitaires.
+        none: Vous n'avez pas encore fait de choix.
+      duration: Votre choix est conservé 6 mois, puis nous vous le redemanderons.
+      accept: Accepter la publicité
+      refuse: Refuser la publicité
+    update:
+      accepted: Merci ! Les cookies publicitaires sont acceptés.
+      refused: C'est noté, aucun cookie publicitaire ne sera déposé.
   layouts:
     footer:
       tagline: Les livres se prêtent entre voisins.
+      cookies: Gérer les cookies
+    cookie_banner:
+      title: Vos cookies, votre choix
+      text: Sharespeare utilise des cookies indispensables pour vous garder connecté. Avec votre accord, nous en utiliserons aussi pour afficher de la publicité qui finance le site.
+      accept: Accepter
+      refuse: Refuser
+      more: En savoir plus
     navigation:
       browse: Parcourir
       my_books: Mes livres

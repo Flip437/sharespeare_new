@@ -53,6 +53,8 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Page d'accueil publique ; les lecteurs connectés vont au catalogue.
+  resource :cookie_consent, only: %i[show update], path: "cookies"
+
   root "home#show"
 
   mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?

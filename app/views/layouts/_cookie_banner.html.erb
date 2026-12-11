@@ -1,0 +1,13 @@
+<%# Accepter et refuser ont le même poids, comme l'exige la CNIL. %>
+<div id="cookie_banner" role="dialog" aria-labelledby="cookie_banner_title"
+     class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl bg-white p-5 shadow-xl ring-1 ring-stone-200">
+  <h2 id="cookie_banner_title" class="text-lg"><%= t("layouts.cookie_banner.title") %></h2>
+  <p class="mt-1 text-sm text-stone-600">
+    <%= t("layouts.cookie_banner.text") %>
+    <%= link_to t("layouts.cookie_banner.more"), cookie_consent_path, class: "btn-link" %>
+  </p>
+  <div class="mt-4 flex flex-wrap justify-end gap-3">
+    <%= button_to t("layouts.cookie_banner.refuse"), cookie_consent_path, method: :patch, params: { choice: "refused" }, class: "btn btn-neutral" %>
+    <%= button_to t("layouts.cookie_banner.accept"), cookie_consent_path, method: :patch, params: { choice: "accepted" }, class: "btn btn-neutral" %>
+  </div>
+</div>
