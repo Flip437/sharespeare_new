@@ -19,6 +19,8 @@
       <div><%= form.label :zip_code, class: "form-label" %><%= form.text_field :zip_code, inputmode: "numeric", autocomplete: "postal-code", class: "form-control" %></div>
     </div>
 
+    <p class="text-sm text-stone-500"><%= t(".privacy_html", link: link_to(t(".privacy_link"), privacy_path, class: "btn-link")) %></p>
+
     <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
       <%= link_to t(".sign_in"), new_session_path, class: "btn-link" %>
       <%= form.submit t(".submit"), class: "btn btn-primary" %>

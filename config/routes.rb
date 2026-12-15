@@ -54,6 +54,8 @@ Rails.application.routes.draw do
 
   # Page d'accueil publique ; les lecteurs connectés vont au catalogue.
   resource :cookie_consent, only: %i[show update], path: "cookies"
+  get "mentions-legales", to: "legal#notice", as: :legal_notice
+  get "confidentialite", to: "legal#privacy", as: :privacy
 
   root "home#show"
 

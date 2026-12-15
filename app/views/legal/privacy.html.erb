@@ -1,0 +1,69 @@
+<% content_for :title, "Politique de confidentialité" %>
+
+<article class="legal mx-auto max-w-2xl">
+  <h1 class="text-4xl">Politique de confidentialité</h1>
+  <p class="text-stone-500">Ce que Sharespeare sait de vous, pourquoi, et comment le modifier ou l'effacer.</p>
+
+  <h2>Qui est responsable de vos données</h2>
+  <p><%= @legal.editor %>, joignable à <%= mail_to @legal.contact_email %>.</p>
+
+  <h2>Les données collectées</h2>
+  <ul>
+    <li><strong>Votre compte</strong> : adresse e-mail, mot de passe (enregistré chiffré, nous ne le connaissons pas), prénom, nom, ville, code postal, présentation et photo de profil si vous en ajoutez.</li>
+    <li><strong>Votre activité</strong> : les livres que vous partagez, vos demandes d'emprunt et leurs messages, les lecteurs que vous suivez, les livres mis de côté et vos notes.</li>
+    <li><strong>Vos connexions</strong> : adresse IP et navigateur de chaque session, pour sécuriser votre compte.</li>
+    <li><strong>Vos cookies</strong> : détaillés sur la page <%= link_to "Cookies", cookie_consent_path %>.</li>
+  </ul>
+
+  <h2>Ce que les autres lecteurs voient</h2>
+  <ul>
+    <li>Sur votre page et vos livres : votre prénom, votre ville, votre présentation, votre photo et vos livres.</li>
+    <li>Votre nom, votre code postal et votre adresse e-mail ne sont pas affichés.</li>
+    <li>Vos notes ne sont visibles que sous forme de moyenne, sans votre nom.</li>
+    <li>
+      Lors d'une demande d'emprunt, les e-mails que nous envoyons permettent de répondre directement à l'autre lecteur :
+      en lui répondant, vous lui communiquez votre adresse e-mail.
+    </li>
+  </ul>
+
+  <h2>Pourquoi nous les utilisons</h2>
+  <ul>
+    <li><strong>Faire fonctionner le service</strong> (prêts, rappels de retour, notifications des lecteurs suivis) : c'est l'objet même du compte que vous créez.</li>
+    <li><strong>Sécuriser le site</strong> (sessions, limitation des tentatives de connexion) : notre intérêt légitime à protéger les comptes.</li>
+    <li><strong>Afficher de la publicité</strong> qui finance le site : uniquement si vous l'acceptez, et vous pouvez retirer cet accord à tout moment.</li>
+  </ul>
+  <p>Vos données ne sont jamais vendues.</p>
+
+  <h2>Qui d'autre y a accès</h2>
+  <ul>
+    <li>Notre hébergeur : <%= @legal.host %>.</li>
+    <li>Notre service d'envoi d'e-mails : <%= @legal.mail_provider %>.</li>
+    <li>
+      Open Library et Google Books : quand vous ajoutez un livre, nous leur envoyons seulement son ISBN.
+      Les couvertures sont chargées depuis leurs serveurs, qui voient donc votre adresse IP.
+    </li>
+    <li>Nos partenaires publicitaires, seulement si vous avez accepté les cookies publicitaires.</li>
+  </ul>
+
+  <h2>Combien de temps nous les gardons</h2>
+  <ul>
+    <li>Votre compte et votre activité : jusqu'à la suppression de votre compte.</li>
+    <li>Vos sessions : jusqu'à votre déconnexion.</li>
+    <li>Votre choix sur les cookies : 6 mois.</li>
+  </ul>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez à tout moment consulter et corriger vos informations depuis
+    « Modifier mon profil », et <strong>supprimer votre compte</strong> en bas de cette même page :
+    tout ce qui vous concerne est alors effacé.
+  </p>
+  <p>
+    Pour obtenir une copie de vos données, vous opposer à un traitement ou pour toute question,
+    écrivez à <%= mail_to @legal.contact_email %>. Nous répondons sous un mois.
+    Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la
+    <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.
+  </p>
+
+  <p class="text-sm text-stone-500">Dernière mise à jour : <%= l(Date.new(2026, 12, 15), format: :long) %>.</p>
+</article>

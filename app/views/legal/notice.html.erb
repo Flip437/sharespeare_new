@@ -1,0 +1,32 @@
+<% content_for :title, "Mentions légales" %>
+
+<article class="legal mx-auto max-w-2xl">
+  <h1 class="text-4xl">Mentions légales</h1>
+
+  <h2>Éditeur du site</h2>
+  <p>Sharespeare est édité par <%= @legal.editor %>.</p>
+  <p>Contact : <%= mail_to @legal.contact_email %></p>
+  <p>Directeur de la publication : <%= @legal.editor %>.</p>
+
+  <h2>Hébergement</h2>
+  <p><%= @legal.host %></p>
+
+  <h2>Contenus publiés par les lecteurs</h2>
+  <p>
+    Les fiches de livres, les présentations, les photos de profil et les messages sont publiés par les lecteurs eux-mêmes,
+    qui en restent responsables. Pour signaler un contenu illicite, écrivez à <%= mail_to @legal.contact_email %> :
+    nous le retirerons rapidement s'il enfreint la loi.
+  </p>
+
+  <h2>Couvertures et fiches de livres</h2>
+  <p>
+    Les couvertures et les informations bibliographiques proviennent d'<a href="https://openlibrary.org">Open Library</a>
+    et de <a href="https://books.google.com">Google Books</a>. Les droits sur les couvertures appartiennent à leurs éditeurs.
+  </p>
+
+  <h2>Polices de caractères</h2>
+  <p>Fraunces et Instrument Sans, sous licence SIL Open Font License, hébergées sur ce site.</p>
+
+  <h2>Données personnelles</h2>
+  <p>Voir la <%= link_to "politique de confidentialité", privacy_path %> et la page <%= link_to "Cookies", cookie_consent_path %>.</p>
+</article>

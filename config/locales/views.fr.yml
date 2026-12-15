@@ -61,6 +61,7 @@ fr:
         refused: Vous avez refusé les cookies publicitaires.
         none: Vous n'avez pas encore fait de choix.
       duration: Votre choix est conservé 6 mois, puis nous vous le redemanderons.
+      privacy: Voir aussi la politique de confidentialité.
       accept: Accepter la publicité
       refuse: Refuser la publicité
     update:
@@ -70,6 +71,9 @@ fr:
     footer:
       tagline: Les livres se prêtent entre voisins.
       cookies: Gérer les cookies
+      label: Informations légales
+      legal_notice: Mentions légales
+      privacy: Confidentialité
     cookie_banner:
       title: Vos cookies, votre choix
       text: Sharespeare utilise des cookies indispensables pour vous garder connecté. Avec votre accord, nous en utiliserons aussi pour afficher de la publicité qui finance le site.
@@ -165,6 +169,8 @@ fr:
       title: Créer un compte
       subtitle: Partagez vos livres et empruntez ceux de vos voisins.
       submit: Créer mon compte
+      privacy_html: Votre prénom, votre ville et vos livres seront visibles des autres lecteurs. Pour le reste, voir notre %{link}.
+      privacy_link: politique de confidentialité
       sign_in: J'ai déjà un compte
     create:
       success: Bienvenue sur Sharespeare !
