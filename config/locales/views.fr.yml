@@ -131,12 +131,12 @@ fr:
       greeting: Bonjour %{name},
       intro: "%{borrower} aimerait emprunter « %{title} » du %{from} au %{to}."
       cta: Répondre à la demande
-      reply_hint: Pour poser une question à %{name}, répondez simplement à cet e-mail.
+      reply_hint: Pour poser une question à %{name}, répondez simplement à cet e-mail. %{name} verra alors votre adresse e-mail.
     accepted:
       subject: "Bonne nouvelle : %{name} vous prête « %{title} »"
       greeting: Bonjour %{name},
       intro: "%{lender} a accepté de vous prêter « %{title} » du %{from} au %{to}."
-      next_step: Répondez à cet e-mail pour convenir avec %{name} d'un moment pour récupérer le livre.
+      next_step: Répondez à cet e-mail pour convenir avec %{name} d'un moment pour récupérer le livre. En répondant, vous lui communiquez votre adresse e-mail.
       cta: Voir mes demandes
     declined:
       subject: "Votre demande pour « %{title} » n'a pas été acceptée"
@@ -154,7 +154,7 @@ fr:
       subject: "Rappel : « %{title} » est à rendre demain"
       greeting: Bonjour %{name},
       intro: "Petit rappel : « %{title} », prêté par %{lender}, est à rendre le %{date}."
-      reply_hint: Besoin de plus de temps ? Répondez à cet e-mail pour en parler avec %{name}.
+      reply_hint: Besoin de plus de temps ? Répondez à cet e-mail pour en parler avec %{name}, qui verra alors votre adresse e-mail.
       cta: Voir mes emprunts
   passwords_mailer:
     reset:

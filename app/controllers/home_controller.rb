@@ -5,7 +5,7 @@ class HomeController < ApplicationController
   def show
     return redirect_to books_path if authenticated?
 
-    @covers = BookCopy.listed.where.not(cover_url: [ nil, "" ]).order(created_at: :desc).limit(20).pluck(:cover_url).uniq.first(5)
+    @covers = BookCopy.listed.joins(:cover_attachment).with_attached_cover.order(created_at: :desc).limit(20).map(&:cover).uniq { it.blob.checksum }.first(5)
     @stats = {
       books: BookCopy.listed.count,
       readers: User.count,

@@ -5,6 +5,10 @@ class BookCopy < ApplicationRecord
   has_many :bookmarks, dependent: :destroy
   has_many :ratings, dependent: :destroy
 
+  # Copie locale de cover_url (voir CacheCoverJob) : c'est elle qu'on affiche.
+  has_one_attached :cover
+  after_commit :cache_cover_later, on: %i[create update], if: :saved_change_to_cover_url?
+
   enum :status, {
     available: "available",           # disponible au prêt
     lent: "lent",                     # actuellement prêté (un emprunt accepté en cours)
@@ -73,6 +77,10 @@ class BookCopy < ApplicationRecord
   end
 
   private
+
+  def cache_cover_later
+    CacheCoverJob.perform_later(self)
+  end
 
   def status_consistent_with_borrows
     return if new_record? && available?

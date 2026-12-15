@@ -118,3 +118,15 @@ RSpec.describe "Pagination du catalogue", type: :request do
     expect(response.body).to include("Livre 25")
   end
 end
+
+RSpec.describe "Couvertures stockées", type: :request do
+  it "affiche la copie locale, jamais l'adresse d'origine" do
+    sign_in(create(:user))
+    book = create(:book_copy, cover_url: "https://covers.example.org/1.jpg")
+    book.cover.attach(io: file_fixture("cover.jpg").open, filename: "couverture.jpg", content_type: "image/jpeg")
+
+    get book_path(book)
+    expect(response.body).to include("/rails/active_storage/")
+    expect(response.body).not_to include("covers.example.org")
+  end
+end

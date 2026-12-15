@@ -3,7 +3,7 @@ class BooksController < ApplicationController
   def index
     @filters = params.permit(:q, :category, :zip_code, :available, :following).to_h.symbolize_keys.compact_blank
     scope = BookCopy.search(**@filters.except(:following)).where.not(owner: Current.user)
-                    .includes(:owner).order(created_at: :desc)
+                    .includes(:owner).with_attached_cover.order(created_at: :desc)
     scope = scope.where(owner: Current.user.followed_readers) if @filters[:following] == "1"
     @pagy, @book_copies = pagy(scope)
     @available_count = BookCopy.listed.available.where.not(owner: Current.user).count

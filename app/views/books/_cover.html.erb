@@ -1,7 +1,9 @@
 <%# size : classes de taille, par ex. "w-16" ou "w-full" ; le ratio 2/3 est fixe. %>
 <% shadow = local_assigns.fetch(:shadow, "shadow-[4px_6px_16px_-4px_rgb(0_0_0/0.25)]") %>
-<% if book_copy.cover_url.present? %>
-  <%= image_tag book_copy.cover_url, alt: "", loading: "lazy",
+<%# Couverture copiée chez nous ; l'adresse d'origine ne sert qu'à l'aperçu, avant l'enregistrement. %>
+<% source = book_copy.cover.attached? ? book_copy.cover : (book_copy.cover_url.presence unless book_copy.persisted?) %>
+<% if source %>
+  <%= image_tag source, alt: "", loading: "lazy",
                 class: "#{size} aspect-[2/3] flex-none rounded-sm bg-stone-200 object-cover #{shadow}" %>
 <% else %>
   <div class="<%= size %> <%= shadow %> grid aspect-[2/3] flex-none place-items-center overflow-hidden rounded-sm bg-emerald-900 p-2 text-center font-serif leading-tight text-emerald-50 @container" aria-hidden="true">

@@ -39,8 +39,9 @@
     <li>Notre hébergeur : <%= @legal.host %>.</li>
     <li>Notre service d'envoi d'e-mails : <%= @legal.mail_provider %>.</li>
     <li>
-      Open Library et Google Books : quand vous ajoutez un livre, nous leur envoyons seulement son ISBN.
-      Les couvertures sont chargées depuis leurs serveurs, qui voient donc votre adresse IP.
+      Open Library et Google Books : quand vous ajoutez un livre, nous leur envoyons seulement son ISBN,
+      et l'aperçu de la couverture est chargé depuis leurs serveurs. Une fois le livre enregistré,
+      sa couverture est copiée et servie par Sharespeare : les visiteurs ne les contactent pas.
     </li>
     <li>Nos partenaires publicitaires, seulement si vous avez accepté les cookies publicitaires.</li>
   </ul>
