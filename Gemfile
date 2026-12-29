@@ -73,4 +73,4 @@ gem "webmock", "~> 5.0", group: :test
 
 gem "letter_opener_web", "~> 3.0", group: :development
 
-gem "pagy", "~> 43.8"
+gem "pagy", "~> 43.9"
